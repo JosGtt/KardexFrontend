@@ -1,0 +1,104 @@
+<section id ="sectionTabla">
+    <app-siap-notification></app-siap-notification>
+    <section id="sectionFiltro">
+
+        <mat-form-field id="filterPaterno" appearance="fill">
+            <mat-label>Paterno</mat-label>
+            <input matInput type="text" autocomplete="off" [(ngModel)]="ngPaterno"  placeholder="Paterno" (keydown.enter)='Buscar()'>
+        </mat-form-field>
+
+        <mat-form-field id="filterMaterno" appearance="fill">
+            <mat-label>Materno</mat-label>
+            <input matInput type="text" autocomplete="off"  [(ngModel)]="ngMaterno" placeholder="Materno" (keydown.enter)='Buscar()'>
+        </mat-form-field>
+
+        <mat-form-field id="filterNombre" appearance="fill">
+            <mat-label>Nombre</mat-label> <!-- [(ngModel)]="ngNombre" -->
+            <input matInput type="text" autocomplete="off" [(ngModel)]="ngNombre" placeholder="Nombre"  (keydown.enter)='Buscar()'>
+        </mat-form-field>
+
+        <mat-form-field id="filterCI" appearance="fill">
+            <mat-label>CI</mat-label>
+            <input matInput type="text" autocomplete="off"  placeholder="CI"  [(ngModel)]="ngCI" (keydown.enter)='Buscar()' (keypress)="validaSoloNumeros($event)" >
+        </mat-form-field>
+
+        <mat-form-field id="filterFecha" appearance="fill">
+            <mat-label>Fecha de retiro Inicio</mat-label>
+            <input matInput [matDatepicker]="picker1" [(ngModel)]="ngFechaRetiro">
+            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field id="filterFechaFinal" appearance="fill">
+            <mat-label>Fecha de retiro Final</mat-label>
+            <input matInput [matDatepicker]="picker2" [(ngModel)]="ngFechaRetiroFinal" >
+            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+            <mat-datepicker #picker2></mat-datepicker>
+        </mat-form-field>
+
+        <!--  <mat-form-field id="filterCAS" appearance="fill">
+            <mat-label>CAS</mat-label> 
+            <input matInput type="text" autocomplete="off"  placeholder="CAS"  (keypress)="validaSoloNumeros($event)" (keydown.enter)='Buscar()'>
+        </mat-form-field> -->
+
+        <mat-form-field id="filterCAS" appearance="fill">
+            <mat-label>Certificado de calificacion Unica</mat-label> <!-- (selectionChange)="calcularVacacionCorresponde()" -->
+            <mat-select placeholder="CAS" [(ngModel)]="ngCAS">
+                <mat-option>Seleccion CAS</mat-option>
+                <mat-option *ngFor="let row of arrCAS" [(value)]="row.id">
+                    {{row.gestion}}             
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+         <!-- (click)="clearDate()" -->
+        <button id="strclearDate" mat-raised-button color="#218C81" (click)="clearDate()">
+            <mat-icon matTooltip="limpiar Filtros">cleaning_services</mat-icon>
+        </button>
+        <!-- (click)="Buscar()" -->
+        <button id="searchButton" (click)="Buscar()" mat-raised-button color="#218C81">
+            <mat-icon matTooltip="Buscar"> search</mat-icon> Buscar 
+        </button>
+    </section>
+    <!-- rojo Claro: #bd424f;    Rojo_Fuerte: #a13a44;  Rojo Intenso #BE1E2D;-->
+    <mat-toolbar class='mat-elevation-z1' color="primary" style="width: 100%; background: #bd424f;">
+        
+
+
+        <section style="width: 30%; text-align: left; color: honeydew;"> Lista de Funcionarios Retirados  </section>
+        <section style="width: 69%; text-align: right; display: inline-block;"> 
+           
+            <section style="width: 5%; display: inline-block;">
+                <section class="card-container">
+                    <a class="card" target="_blank" rel="noopener">
+                        <button style="display: inline;"  mat-mini-fab color="green" matTooltip="Editar" matTooltipClass="example-tooltip-red" (click)="editar()"> 
+                            <mat-icon>edit</mat-icon>                    
+                        </button>
+                    </a>
+                </section>   
+            </section>
+    
+            <section style="width: 5%; display: inline-block;">
+                <div class="card-container">
+                    <a class="card" target="_blank" rel="noopener"> <!-- (click)="imprimir()"  -->
+                        <button mat-mini-fab color="green" id="btnImprimi" matTooltip="Imprimir" (click)="imprimir()" > 
+                            <mat-icon>print</mat-icon>                    
+                        </button>
+                    </a>   
+                </div>   
+            </section>
+         </section>
+    </mat-toolbar>
+    <mat-card>
+        <mat-divider style="width: 97.5%; margin-left: 1.5em;"></mat-divider>
+        <section id='panelGrid'>
+            <app-grid-selection
+                [template]='dgTemplate'
+                [templateMobile]='dgTemplateMobile'
+                [model]='arrKardex'
+                [multiSelect]='false'
+               > 
+            </app-grid-selection>
+        </section>
+    </mat-card>
+</section>

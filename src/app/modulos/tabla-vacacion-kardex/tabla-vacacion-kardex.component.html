@@ -1,0 +1,81 @@
+<section id ="sectionTabla">
+    <app-siap-notification></app-siap-notification>
+    <!-- <button (click)="botonPrueba()"> Boton Prueba </button> -->
+    <section id="sectionFiltro">
+
+
+        <mat-form-field id="filterPaterno" appearance="fill">
+            <mat-label>Paterno</mat-label>
+            <input matInput type="text" autocomplete="off"  placeholder="Paterno" (keydown.enter)="buscardatos()" [(ngModel)]="ngPaterno">
+        </mat-form-field>
+
+        <mat-form-field id="filterMaterno" appearance="fill">
+            <mat-label>Materno</mat-label>
+            <input matInput type="text" autocomplete="off"  placeholder="Materno" (keydown.enter)="buscardatos()" [(ngModel)]="ngMaterno">
+        </mat-form-field>
+
+        <mat-form-field id="filterNombre" appearance="fill">
+            <mat-label>Nombre</mat-label>
+            <input matInput type="text" autocomplete="off"  placeholder="Nombre" (keydown.enter)="buscardatos()" [(ngModel)]="ngNombre">
+        </mat-form-field>
+
+        <mat-form-field id="filterFecha" appearance="fill">
+            <mat-label>Fecha del</mat-label> <!-- [(ngModel)]="ngFechaIngreso" --> 
+            <input matInput [matDatepicker]="picker1"  [(ngModel)]="ngFechaInicio" >
+            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field id="filterFechaFinal" appearance="fill">
+            <mat-label>Fecha hasta</mat-label> <!-- [(ngModel)]="ngFechaIngreso" --> 
+            <input matInput [matDatepicker]="picker2"  [(ngModel)]="ngFechaFinal">
+            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+            <mat-datepicker #picker2></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field id="filterCI" appearance="fill">
+            <mat-label>CI</mat-label>
+            <input matInput type="text" autocomplete="off"  placeholder="CI" [(ngModel)]="ngCI" (keypress)="validaSoloNumeros($event)" (keydown.enter)='buscardatos()'>
+        </mat-form-field> 
+        <!-- (click)="clearDate()"-->
+        <button id="strclearDate" mat-raised-button color="#218C81" (click)="limpiar()" >
+            <mat-icon matTooltip="limpiar Filtros">cleaning_services</mat-icon>
+        </button>
+
+        <button id="searchButton" mat-raised-button color="#218C81" (click)="buscardatos()">
+            <mat-icon matTooltip="Buscar">search</mat-icon> Buscar 
+        </button>
+    </section>
+
+    <!-- rojo Claro: #bd424f;    Rojo_Fuerte: #a13a44;  Rojo Intenso #BE1E2D;-->
+    <mat-toolbar class='mat-elevation-z1' color="primary" style="width: 100%; background: #bd424f;">
+        <section style="width: 30%; text-align: left; color: honeydew;"> Lista de Vacaciones  </section>
+        <section style="width: 69%; text-align: right; display: inline-block;"> 
+           
+            <section style="width: 5%; display: inline-block;">
+                <div class="card-container">
+                    <a class="card" target="_blank" rel="noopener">
+                        <button mat-mini-fab color="green" id="btnImprimi" matTooltip="Imprimir" (click)="imprimir()" > 
+                            <mat-icon>print</mat-icon>                    
+                        </button>
+                    </a>   
+                </div>   
+            </section>
+         </section>
+    </mat-toolbar>
+
+    <mat-card>
+        <mat-divider style="width: 97.5%; margin-left: 1.5em;"></mat-divider>
+            <section id='panelGrid'>
+                <app-grid-selection
+                    [template]='dgTemplate'
+                    [templateMobile]='dgTemplateMobile'
+                    [model]='copiaArrKardex'
+                    [multiSelect]='false'
+                > 
+                </app-grid-selection>
+            </section>
+    </mat-card>
+
+     
+</section>

@@ -1,0 +1,54 @@
+
+<section style='text-align: center;' *ngIf='loading'>
+    <mat-progress-bar mode="indeterminate" color='accent' style='margin-top: 0.6em;'></mat-progress-bar>
+    <span style='font-size: 0.7em;'>Espere un momento...</span>
+</section>
+<fieldset style="border-radius: 15px; margin-top: 1em;">  
+    <form novalidate (ngSubmit)="grabar()" [formGroup]="formDatosRetiro" mat-dialog-content class='siap-content siap-dialog'>
+        <section mat-dialog-title class='siap-dialog-title'>
+            <button mat-icon-button type='button' [disabled]='loading' (click)='onCancelarClick(null)'><mat-icon>backspace</mat-icon></button>
+            <section>
+                <span style = "font-size: 1.2em;"> Retiro </span>
+            </section>
+        </section>
+
+        <section class='siap-dialog-content'>
+            <mat-form-field id="strFechaRetiro" appearance="fill">
+                <mat-label>Fecha de Retiro</mat-label>
+                <input matInput [matDatepicker]="picker" formControlName= 'fecha_retiro'>
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+            
+        <!-- <mat-form-field id="strGestion" appearance="fill">
+                <mat-label>Gestion</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName='gestion' [maxlength]="50" required/>
+                <mat-error *ngIf="formDatosRetiro.get('gestion').invalid">{{getErrorMensaje('gestion')}}</mat-error>
+                <mat-hint align="end">{{formDatosRetiro.value.total_dias?.length || 0}}</mat-hint>
+            </mat-form-field>    -->
+
+            <mat-form-field id="strGestion" appearance="fill">
+                <mat-label>Gestion</mat-label>
+                <mat-select placeholder="Gestion" formControlName='gestion'>
+                    <mat-option>Gestion</mat-option>
+                    <mat-option *ngFor="let row of arrGestion" [(value)]="row.gestion">
+                        {{row.gestion}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field id="strMotivo" appearance="fill">
+                <mat-label>Motivo</mat-label>
+                <textarea matInput type="text" autocomplete="off" formControlName='motivo' [maxlength]="200" required> </textarea>
+                <mat-error *ngIf="formDatosRetiro.get('motivo').invalid">{{getErrorMensaje('motivo')}}</mat-error>
+                <mat-hint align="end">{{formDatosRetiro.value.total_dias?.length || 0}}</mat-hint>
+            </mat-form-field>    
+        </section>
+
+        <section mat-dialog-title class='siap-dialog-title1'>
+            <section>
+                <button mat-icon-button [disabled]='loading' matTooltip='Grabar' style="color: green;" color='primary' type= "submit">Grabar<mat-icon>save</mat-icon></button>
+            </section>
+        </section>
+    </form>
+</fieldset>

@@ -1,0 +1,298 @@
+#sectionMat{
+    width: 100%;
+    margin: 0 auto;
+    padding-top: 2em;
+    border-radius: 4px;
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+    -moz-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+    -ms-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+    -o-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+    -webkit-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ----------------------- */
+/* Primer Renglon */
+#strFechaSolicitud {
+    width: 50%;
+}
+#strTotalDias, #strGestion {
+    width: 25%;
+}
+/* Segundo Renglon */
+#strFechaDel, #strFechaHasta, #strFechaIncorporacion {
+    width: 33%;
+}
+/* ---------------------- */
+
+.siap-context-menu-item {
+    font-size: 0.8em;
+    padding: 0.5em;
+    color: #212121c9;
+}
+.siap-context-menu-item:hover {
+    color: #f3f3f3;
+}
+/* TODO Sergio Ancho Dialogo */
+.siap-dialog {
+    width: 37em;
+}
+.siap-dialog-title {
+    position: fixed;
+    background: #FFF;
+    border-radius: 0 0 10em 0;
+    z-index: 10;
+    /*padding: 0 1em .5em 0;*/
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.1);
+    user-select: none;
+}
+.siap-dialog-title > * {
+    vertical-align: middle;
+    display: inline-block;
+}
+.siap-dialog-title > span {
+    margin-left: .2em;
+}
+.siap-dialog-title > section {
+    background: #2350661a;
+    border-radius: 3em 0 3em 0;
+    padding: 0 1em 0 1em;
+}
+
+.siap-dialog-title1 > section {
+    margin-top: 0.5em;
+    background: #2350661a;
+    border-radius: 3em 0 3em 0;
+    padding: 0 1em 0 1em;
+}
+.siap-dialog-content {
+    margin-top: 3.5em;
+}
+
+.siap-button-add {
+    color: #006699;
+}
+.siap-button-edit {
+    color: #006699;
+}
+.siap-button-delete {
+    color: #006699;
+}
+.siap-position-fab-button {
+    position: fixed;
+    bottom: 2em;
+    right: 2em;
+    z-index: 2;
+}
+.siap-style-grid-item-underline {
+    border-bottom: solid #61e46c 4px;
+}
+.siap-grid-item {
+    background: #FFF;
+    border-radius: 0.5em;
+    margin: 4px 0em 0em 0em;
+}
+.siap-grid-editable-empty, .siap-grid-editable {
+    border-radius: 0.5em;
+    padding: 0.5em;
+}
+.siap-grid-editable-empty {
+    background: #CCC;
+}
+.siap-grid-editable {
+    background: #DFDFDF;
+}
+/** Oculta los checkbox de una lista de selección */
+.siap-list-selection-check-hide ::ng-deep .mat-pseudo-checkbox{
+    display: none !important;
+}
+/** Alinea los blockes en forma horizontal */
+.siap-inline-block {
+    display: inline-block;
+    vertical-align: top;
+    box-sizing: border-box;
+}
+/** Tamaño de letra por default para paneles explicativos*/
+.siap-text-size-default {
+    font-size: 1.1em;
+}
+/** Alinear el contenido de un panel a la derecha */
+.siap-content-align-right {
+    min-width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+/** Alinear el contenido de un panel al centro */
+.siap-content-align-center {
+    text-align: center;
+}
+/** Alinea el componente a la derecha */
+.siap-align-right {
+    flex: 1 1 auto;
+}
+/** Espacio vertical */
+.siap-v-space {
+    height: 1em;
+}
+/** Espacio horizontal */
+.siap-h-space {
+    width: 1em;
+}
+/** Contenedor */
+.siap-content {
+    padding: 2em;
+}
+/** Contenedor */
+.siap-content-dialog {
+    padding: 2em;
+}
+/** Titulo del ToolBar */
+.siap-title {
+    font-size: 1em;
+}
+/** ToolBar Fijo en la parte superior */
+.siap-fixed-toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2;
+}
+/** Menu dentro del toolbar */
+.siap-menu-toolbar {
+    display: block;
+}
+.siap-menu-toolbar-list {
+    display: none;
+}
+/** Oculta un objeto cuando esta en modo desktop */
+.siap-hide-desktop {
+    display: none;
+}
+/** Oculta un objeto cuando esta en modo mobile */
+.siap-hide-mobile {
+    display: block;
+}
+/** El texto no se puede seleccionar ni copiar */
+.siap-text-no-seleccionable {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    -o-user-select: none;
+    user-select: none; 
+}
+/** Define estilos para un campo editable en un grid */
+.siap-row-editable {
+    color: #006699;
+    font-weight: bolder;
+}
+
+/** Define el color de algun texto que se quiere resaltar */
+.resaltar {
+    color: #006699;
+    font-weight: bolder;
+}
+/** Define el color de variables dentro de una etiqueta code */
+.stdClass, .Object {
+    color: #9d78f3;
+}
+/** Define el color de variables dentro de una etiqueta code */
+.separator {
+    color: rgb(226, 147, 110);
+}
+/** Define el color de variables dentro de una etiqueta code */
+.Array {
+    color: #61e46c;
+}
+/** Define estilos para un contenedor de codigo fuente */
+.codigoSiapLight {
+    background: #CCCCCC;
+    color: #212121;
+    padding: 0.5em;
+    border-radius: 0.5em;
+}
+/** Define estilos para un contenedor de codigo fuente */
+.codigoSiapDark {
+    background: #212121;
+    color: #CCC;
+    padding: 0.5em;
+    border-radius: 0.5em;
+}
+
+
+
+/** MEDIA QUERYS */
+/* Extra large devices (large laptops and desktops, 1200px and up) */
+@media only screen and (max-width: 1200px), screen and (max-device-width: 1200px) {
+    /*.siap-content {
+        background: #212121;
+    }*/
+}
+/* Large devices (laptops/desktops, 992px and up) */
+@media only screen and (max-width: 992px), screen and (max-device-width: 992px) {
+    .siap-content {
+        /*background: #FFF;*/
+        padding: 1em;
+    }
+    /** Oculta un objeto cuando esta en modo mobile */
+    .siap-hide-desktop {
+        display: block;
+    }
+    /** Oculta un objeto cuando esta en modo mobile */
+    .siap-hide-mobile {
+        display: none;
+    }
+} 
+/* Medium devices (landscape tablets, 768px and up) */
+@media only screen and (max-width: 768px), screen and (max-device-width: 768px) {
+    /*.siap-content {
+        background: #009966;
+    }*/
+    .siap-dialog-title {
+        position: unset;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .siap-dialog-title > section {
+        border-radius: 3em 0 3em 0;
+        padding: 0 1em 0 1em;
+        right: 0px;
+    }
+    .siap-dialog-content {
+        margin-top: 0;
+    }
+    .siap-dialog {
+        width: 100%;
+    }
+    #strPaterno,#strMaterno,#strNombre, #strUnidad{
+        width: 100%;
+        vertical-align: middle;
+    }
+} 
+/* Small devices (portrait tablets and large phones, 600px and up) */
+@media only screen and (max-width: 600px), screen and (max-device-width: 600px) {
+    .siap-content {
+        /*background: #006699;*/
+        padding: 0.5em;
+    }
+    .siap-v-space{
+        height: 0.8em;
+    }
+    .siap-h-space{
+        width: 0.8em;
+    }
+    /*.siap-title{
+        font-size: 0.7em;
+    }*/
+    .siap-menu-toolbar {
+        display: none;
+    }
+    .siap-menu-toolbar-list {
+        display: block;
+    }
+    .siap-dialog-title > section {
+        border-radius: 3em 0 3em 0;
+        padding: 0;
+        width: 100%;
+        text-align: center;
+    }
+}

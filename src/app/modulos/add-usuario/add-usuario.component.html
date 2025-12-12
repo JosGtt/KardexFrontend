@@ -1,0 +1,78 @@
+<app-siap-notification></app-siap-notification>
+<mat-card id="sectionUsuario" @enterState>
+    <mat-toolbar style="font-size: 15px; height: 35px; background: #bd424f; color: honeydew; padding-top: 0.5em;" > Datos del Usuario </mat-toolbar>
+    <fieldset style="border-radius: 15px; margin-top: 1em;"> 
+        <form (ngSubmit)="registrarUsuario()" [formGroup]='formRegistroUsuario'>    
+
+            <mat-form-field id="strUsuario" appearance="fill">
+                <mat-label>Usuario</mat-label>
+                <input matInput type="text" autocomplete ="off" formControlName='usuario' [maxlength]="100" required/>
+                <mat-error *ngIf="formRegistroUsuario.get('usuario').invalid">{{getErrorMensaje('usuario')}}</mat-error>
+                <mat-hint align="end">{{formRegistroUsuario.value.usuario?.length || 0}}</mat-hint>
+            </mat-form-field>  
+
+            <mat-form-field id="strContra" appearance="fill" >
+                <mat-label>Contraseña</mat-label>
+                <input matInput type="password" autocomplete="off" formControlName='password' [maxlength]="100" required/>
+                <mat-error *ngIf="formRegistroUsuario.get('password').invalid">{{getErrorMensaje('password')}}</mat-error>
+                <mat-hint align="end">{{formRegistroUsuario.value.password?.length || 0}}</mat-hint>
+            </mat-form-field>
+            
+            <mat-form-field id="cbxTipoUsuario" appearance="fill">
+                <mat-label>Tipo de Usuario</mat-label>
+                <mat-select placeholder='Tipo de usuario' formControlName='tipoUsuario' required>
+                    <mat-option> Tipo de Usuario </mat-option>
+                    <mat-option *ngFor="let row of arrTipoUsuario" [value]="row.id"> 
+                        {{row.tipo}}
+                    </mat-option>
+                </mat-select>
+                <mat-error *ngIf="formRegistroUsuario.get('usuario').invalid">{{getErrorMensaje('tipoUsuario')}} </mat-error>
+            </mat-form-field>
+
+            <mat-form-field id="strNombre" appearance="fill">
+                <mat-label>Nombre</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName='nombre' [maxlength]="100" required/>
+                <mat-error *ngIf="formRegistroUsuario.get('nombre').invalid">{{getErrorMensaje('nombre')}}</mat-error>
+                <mat-hint align="end">{{formRegistroUsuario.value.nombre?.length || 0}}</mat-hint>
+            </mat-form-field>  
+            
+            <mat-form-field id="strPaterno" appearance="fill">
+                <mat-label>Paterno</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName='paterno' [maxlength]="100" required/>
+                <mat-error *ngIf="formRegistroUsuario.get('paterno').invalid">{{getErrorMensaje('paterno')}}</mat-error>
+                <mat-hint align="end">{{formRegistroUsuario.value.paterno?.length || 0}}</mat-hint>
+            </mat-form-field>  
+
+            <mat-form-field id="strMaterno" appearance="fill">
+                <mat-label>Materno</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName='materno' [maxlength]="100" required/>
+                <mat-error *ngIf="formRegistroUsuario.get('materno').invalid">{{getErrorMensaje('materno')}}</mat-error>
+                <mat-hint align="end">{{formRegistroUsuario.value.materno?.length || 0}}</mat-hint>
+            </mat-form-field>  
+
+            <section style="width: 100%; margin:0 auto; text-align:center;">
+                <mat-form-field id="strCI" appearance="fill">
+                    <mat-label>CI</mat-label>
+                    <input matInput type="text" autocomplete="off" formControlName='ci' (keypress)="validaSoloNumeros($event)" [maxlength]="50" required/>
+                    <mat-error *ngIf="formRegistroUsuario.get('ci').invalid">{{getErrorMensaje('ci')}}</mat-error>
+                    <mat-hint align="end">{{formRegistroUsuario.value.ci?.length || 0}}</mat-hint>
+                </mat-form-field>
+
+                <!-- ComboBox de Expedicion -->
+                <mat-form-field id="strEXP" appearance="fill">
+                    <mat-label>Expedido</mat-label>
+                    <mat-select  placeholder="Expedido" formControlName='exp'>
+                        <mat-option>Expedido</mat-option>
+                        <mat-option *ngFor="let row of arrExpedido" [(value)]="row.exp">
+                            {{row.exp}}                      
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </section>
+
+            <section id="sectionBoton">
+                <button mat-raised-button style="background: #bd424f; width: 100%; color: honeydew;" type='submit'  color="primary" >Crear Usuario</button>
+            </section>
+        </form>        
+    </fieldset>
+</mat-card>

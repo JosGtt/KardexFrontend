@@ -1,0 +1,5 @@
+<section id='panel-notification' class='mat-elevation-z10' [@SiapAnimationNotification]='visible'>
+    <button mat-icon-button><mat-icon matPrefix (click)='onBackPressed()'> backspace</mat-icon></button> <span>{{title}}</span>
+    <section [innerHTML]="message" id='contenido'>{{message}}</section>
+    <!-- arrow_back -->
+</section>

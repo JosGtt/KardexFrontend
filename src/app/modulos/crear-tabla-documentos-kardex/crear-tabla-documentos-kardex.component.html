@@ -1,0 +1,104 @@
+<section id ="sectionTabla">
+    <app-siap-notification></app-siap-notification>
+    <!-- <button (click)="botonPrueba()"> Boton Prueba </button> -->
+   <section id="sectionFiltro">
+
+       <!-- <mat-form-field id="filterPaterno" appearance="fill">
+            <mat-label>Paterno</mat-label>
+            <input matInput type="text" autocomplete="off"  placeholder="Paterno" >
+        </mat-form-field>
+
+        <mat-form-field id="filterMaterno" appearance="fill">
+            <mat-label>Materno</mat-label>
+            <input matInput type="text" autocomplete="off"  placeholder="Materno">
+        </mat-form-field>
+
+        <mat-form-field id="filterNombre" appearance="fill">
+            <mat-label>Nombre</mat-label>
+            <input matInput type="text" autocomplete="off"  placeholder="Nombre">
+        </mat-form-field> -->  <!-- (keydown.enter)='Buscar()' -->
+
+        <mat-form-field id="filterCI" appearance="fill">
+            <mat-label>CI</mat-label>
+            <input matInput type="text" autocomplete="off" [(ngModel)] ="ngModelCI"  placeholder="CI" (keydown.enter)="Buscar()" (keypress)="validaSoloNumeros($event)">
+        </mat-form-field>
+
+        <!--<mat-form-field id="filterFecha" appearance="fill">
+            <mat-label>Fecha VIG.</mat-label>
+            <input matInput [matDatepicker]="picker2" >
+            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+            <mat-datepicker #picker2></mat-datepicker>
+        </mat-form-field> -->
+
+        
+        <button id="strclearDate" mat-raised-button color="#218C81" (click)="clearDate()" >
+            <mat-icon matTooltip="limpiar Filtros">cleaning_services</mat-icon>
+        </button>
+           
+        <button id="searchButton" mat-raised-button color="#218C81" (click)="Buscar()" >
+            <mat-icon matTooltip="Buscar"> search</mat-icon> Buscar 
+        </button>
+    </section> 
+
+    <!-- rojo Claro: #bd424f;    Rojo_Fuerte: #a13a44;  Rojo Intenso #BE1E2D;-->
+    <mat-toolbar class='mat-elevation-z1' color="primary" style="width: 100%; background: #bd424f;">
+        <section style="width: 30%; text-align: left; color: honeydew;"> Lista de Documentos Kardex  </section>
+        <section style="width: 69%; text-align: right; display: inline-block;"> 
+           
+            <section style="width: 5%; display: inline-block;">
+                <section class="card-container">
+                    <a class="card" target="_blank" rel="noopener"> <!-- (click)="editar()"-->
+                        <button style="display: inline;"  mat-mini-fab color="green" matTooltip="Editar" matTooltipClass="example-tooltip-red" (click)="editar()" > 
+                            <mat-icon>edit</mat-icon>                    
+                        </button>
+                    </a>
+                </section>   
+            </section>
+        
+            <section style="width: 5%; display: inline-block;">
+                <div class="card-container">
+                    <a class="card" target="_blank" rel="noopener">
+                        <button mat-mini-fab color="green" id="btnImprimi" matTooltip="Imprimir" (click)="imprimir()"> 
+                            <mat-icon>print</mat-icon>                    
+                        </button>
+                    </a>   
+                </div>   
+            </section>
+         </section>
+    </mat-toolbar>
+    <mat-card>
+    
+        <section id='panelGrid'>
+            <app-grid-selection
+                [template]='dgTemplate'
+                [templateMobile]='dgTemplateMobile'
+                [model]='arrkardexDocumentos'
+                [multiSelect]='false'
+               > 
+            </app-grid-selection>
+        </section>
+    </mat-card>
+
+     <!-- 
+        Se puede usar dos Tipos de Filtro en el grid
+        1.- filterPost = Es un filtro de busqueda rapido con la palabra que desea buscar 
+        2.- Que muestre todos pero de los que no se esta buscando que sea un color Opaco 
+    -->
+
+    
+
+    <!-- Botones para cambiar la tabla de archivos --> 
+ 
+
+   
+   
+
+
+   <!--  <app-sj-grid-selection
+        [template]='dgTemplatePrueba'
+        [templateMobile]='dgTemplateMobilePrueba'
+        [model]='arrayProducto'
+        [filterPost]='filterPostPrueba'
+        > 
+    </app-sj-grid-selection>-->
+</section>

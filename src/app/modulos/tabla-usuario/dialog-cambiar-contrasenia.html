@@ -1,0 +1,61 @@
+
+<section style='text-align: center;' *ngIf='loading'>
+    <mat-progress-bar mode="indeterminate" color='accent' style='margin-top: 0.6em;'></mat-progress-bar>
+    <span style='font-size: 0.7em;'>Espere un momento...</span>
+</section>
+
+<fieldset style="border-radius: 15px; margin-top: 1em;">  
+    <form novalidate (ngSubmit)="grabar()" [formGroup]="formUsuario" mat-dialog-content class='siap-content siap-dialog'>
+        <section mat-dialog-title class='siap-dialog-title'>
+            <button mat-icon-button type='button' [disabled]='loading' (click)='onCancelarClick(null)'><mat-icon>backspace</mat-icon></button>
+            <!-- <span>{{data.id ? 'Modificar' : 'Nuevo'}} tipo de atributo</span> -->
+            <section>
+                <span style = "font-size: 1.2em;"> Restablecer Contraseña </span>
+            </section>
+        </section>
+
+        <section class='siap-dialog-content'>
+            <mat-form-field id="strPaterno">
+                <mat-label>Paterno</mat-label>
+                <input matInput type="text" autocomplete='off' placeholder="Paterno" formControlName="paterno" [maxlength]="100" required/>
+                <mat-error *ngIf="formUsuario.get('paterno')">{{getErrorMessages('paterno')}}</mat-error>    
+                <!--  <mat-hint align="end">{{formUsuario.value.paterno?.length || 0}}/ {{maxLenghtTxtCodigo}} </mat-hint> -->
+            </mat-form-field>
+
+            <mat-form-field id="strMaterno">
+                <mat-label>Materno</mat-label>
+                <input matInput type="text" autocomplete='off' placeholder="Materno" formControlName="materno" [maxlength]="100" required/>
+                <mat-error *ngIf="formUsuario.get('materno')">{{getErrorMessages('materno')}}</mat-error>    
+                <mat-hint align="end">{{formUsuario.value.descrip?.materno || 0}}/ {{maxLenghtTxtDescrip}}</mat-hint>
+            </mat-form-field>
+
+            <mat-form-field id="strNombre">
+                <mat-label>Nombre</mat-label>
+                <input matInput type="text" autocomplete='off' placeholder="Nombre" formControlName="nombre" [maxlength]="100" required/>
+                <mat-error *ngIf="formUsuario.get('nombre')">{{getErrorMessages('nombre')}}</mat-error>    
+                <mat-hint align="end">{{formUsuario.value.nombre?.length || 0}}/ {{maxLenghtTxtDescrip}}</mat-hint>
+            </mat-form-field>
+
+            <mat-form-field id="strUnidad">
+                <mat-label>Login</mat-label>
+                <input matInput type="text" autocomplete='off' placeholder="Login" formControlName = 'login'>
+                <mat-error *ngIf="formUsuario.get('login')">{{getErrorMessages('login')}}</mat-error>
+            </mat-form-field>
+
+            <mat-form-field style="width: 100%;" appearance="fill">
+                <mat-label> Nueva contraseña </mat-label>
+                <input matInput type="password" autocomplete="off" placeholder="Nueva Contraseña" formControlName="contraseniaNueva" [maxlength]="100" required/>
+                <mat-error *ngIf="formUsuario.get('nombre')">{{getErrorMessages('contraseniaNueva')}} </mat-error>
+                <mat-hint align="end">{{formUsuario.value.contraseniaNueva?.length || 0}}/ {{100}} </mat-hint>
+            </mat-form-field>
+            
+        </section>
+
+        <section mat-dialog-title class='siap-dialog-title1'>
+            <section>
+                <button mat-icon-button [disabled]='loading' matTooltip='Grabar' style="color: #218C81;" type= "submit">Grabar<mat-icon>save</mat-icon></button>
+            </section>
+        </section>
+        
+    </form>
+</fieldset>

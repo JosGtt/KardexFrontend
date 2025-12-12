@@ -1,0 +1,38 @@
+<!-- SI se quiere añadir una imagen ->  background-image: url(assets/fondoCeleste.jpg);  -->
+<section style=" width: 100%;">
+  <section id="panelPrincipal">
+    <section id="sectionTitulo"> 
+      <!-- <mat-toolbar style= "text-align: center; background: #218C81; color: honeydew;"> background: verde #218C81; rojo BE1E2D -->
+      <mat-toolbar style= "text-align: center; background: #BE1E2D; color: honeydew;" color="primary">
+        <mat-toolbar-row>
+          <h1 id="txtTitulo">BIENVENIDO AL SISTEMA DE KARDEX</h1>
+        </mat-toolbar-row>
+      </mat-toolbar>
+    </section>
+      
+    <mat-card class="example-card">
+      <!-- <img mat-card-image src="https://material.angular.io/assets/img/examples/shiba2.jpg" alt="Photo of a Shiba Inu">-->
+      <img mat-card-image  src="assets/lapaz.jpg"  alt="Imagen Archivo la paz">     
+    </mat-card>
+
+
+    <form (ngSubmit)='verificarLogin()' [formGroup]='formLogin'>
+      <mat-form-field style="width: 100%; margin: auto; background: white;" appearance="fill">
+        <mat-label>Usuario</mat-label>
+        
+        <input style ="background: white;" matInput type="text" formControlName='usuario' autocomplete="off"/>
+        <mat-error *ngIf="formLogin.get('usuario').invalid">{{getErrorMensaje('usuario')}}</mat-error>
+      </mat-form-field>  
+      
+      <mat-form-field style="width: 100%; margin: auto; background: white; " appearance="fill">
+        <mat-label>Contraseña</mat-label>
+        
+        <input style="background: white;" matInput type="password" formControlName='password' autocomplete="off"/>
+        <mat-error *ngIf="formLogin.get('password').invalid">{{getErrorMensaje('password')}}</mat-error>
+      </mat-form-field>  
+          
+      <button mat-raised-button  type='submit' style="background: brown; color: honeydew; width: 100%;">Iniciar Sesión</button>
+      
+    </form>
+  </section>
+</section>

@@ -1,0 +1,10 @@
+<p *ngIf='data.title'>{{data.title}}</p>
+<mat-nav-list>
+    <a href="optionSelect" mat-list-item (click)="openLink($event, row.id)" *ngFor='let row of data.options'>
+        <mat-icon matPreffix *ngIf='row.icon'>row.icon</mat-icon>
+        <mat-icon matPreffix style='width: 2.5em; height: 2.5em; color: #006699;' [svgIcon]="row.iconSiap" *ngIf="row.iconSiap"></mat-icon>
+        <img [src]="row.image" alt="" style='width: 3em' *ngIf='row.image' />
+        <span>{{row.descrip}}</span>
+        <!--<span mat-line style='color: #006699'>Archivo PDF</span>-->
+    </a>
+</mat-nav-list>

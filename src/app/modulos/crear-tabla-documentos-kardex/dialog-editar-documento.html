@@ -1,0 +1,174 @@
+
+
+
+<section style='text-align: center;' *ngIf='loading'>
+    <mat-progress-bar mode="indeterminate" color='accent' style='margin-top: 0.6em;'></mat-progress-bar>
+    <span style='font-size: 0.7em;'>Espere un momento...</span>
+</section>
+
+<fieldset style="border-radius: 15px; margin-top: 1em;">  
+    <form (ngSubmit)="grabar()" [formGroup]='formDocumentosEditar' mat-dialog-content class='siap-content siap-dialog'>    
+        
+        <section mat-dialog-title class='siap-dialog-title'>
+            <button mat-icon-button type='button' [disabled]='loading' (click)='onCancelarClick(null)'><mat-icon>backspace</mat-icon></button>
+            <section>
+                <span style = "font-size: 0.8em;"> Editar Documentos </span>
+            </section>
+        </section>
+
+        <section style="margin-top: 4em; width: 100%;">
+          
+            <mat-form-field style="width: 33.3%;" appearance="fill">
+                <mat-label>Titulo Bachiller</mat-label>
+                <mat-select placeholder="Titulo Bachiller" formControlName='titulo_bachiller'>
+                    <mat-option>Titulo Bachiller</mat-option>
+                    <mat-option *ngFor="let row of arrTBachiller" [(value)]="row.tb">
+                        {{row.tb}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field style="width:33.3%;"  appearance="fill">
+                <mat-label>Titulo Academico</mat-label>
+                <mat-select placeholder="Titulo Academico" formControlName='titulo_academico'>
+                    <mat-option>Titulo Academico</mat-option>
+                    <mat-option *ngFor="let row of arrTAcademico" [(value)]="row.ta">
+                        {{row.ta}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field style="width:33.3%;"  appearance="fill">
+                <mat-label>Titulo Provisión Nacional</mat-label>
+                <mat-select placeholder="Titulo Provisión Nacional" formControlName='titulo_provision_nacional'>
+                    <mat-option>Titulo Provisión Nacional</mat-option>
+                    <mat-option *ngFor="let row of arrTProvisionNacional" [(value)]="row.tpn">
+                        {{row.tpn}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field style="width:33.3%;" appearance="fill">
+                <mat-label>Libreta Militar</mat-label>
+                <mat-select placeholder="Libreta Militar" formControlName='libreta_militar'>
+                    <mat-option>Libreta Militar</mat-option>
+                    <mat-option *ngFor="let row of arrLibretaMilitar" [(value)]="row.lm">
+                        {{row.lm}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field style="width:33.3%;"  appearance="fill">
+                <mat-label>CNS</mat-label>
+                <mat-select placeholder="CNS" formControlName='cns'>
+                    <mat-option>CNS</mat-option>
+                    <mat-option *ngFor="let row of arrCNS" [(value)]="row.cns">
+                        {{row.cns}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field style="width:33.3%;"  appearance="fill">
+                <mat-label>Aymara</mat-label>
+                <mat-select placeholder="Aymara" formControlName='aymara'>
+                    <mat-option>Aymara</mat-option>
+                    <mat-option *ngFor="let row of arrAymara" [(value)]="row.aymara">
+                        {{row.aymara}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field style="width:33.3%;" appearance="fill">
+                <mat-label>Sipasse</mat-label> <!--(selectionChange)="evaluarFechaSipase()" -->
+                <mat-select placeholder="Sipasse" formControlName='sipasse' >
+                    <mat-option>Sipasse</mat-option>
+                    <mat-option *ngFor="let row of arrSipasse" [(value)]="row.sip">
+                        {{row.sip}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field style="width:33.3%;" appearance="fill">
+                <mat-label>Fecha SIPASSE</mat-label>  <!--  (keyup)="pruebass(i)" formControlName= 'FechaIngreso' (dateChange)="calcularVacacionCorresponde()" -->
+                <input matInput [matDatepicker]="picker" formControlName='dateSipasse'  >
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field style="width:33.3%;" appearance="fill">
+                <mat-label>Antecedentes</mat-label><!-- (selectionChange)="evaluarFechaAnte()" -->
+                <mat-select placeholder="Antecedentes" formControlName='antecedentes' >
+                    <mat-option>Antecedentes</mat-option>
+                    <mat-option *ngFor="let row of arrAntecedentes" [(value)]="row.ant">
+                        {{row.ant}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field style="width:33.3%;" appearance="fill">
+                <mat-label>Fecha Antecedentes</mat-label>  <!--  (keyup)="pruebass(i)" formControlName= 'FechaIngreso' (dateChange)="calcularVacacionCorresponde()" -->
+                <input matInput [matDatepicker]="picker2" formControlName= 'dateAntecedentes' >
+                <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+                <mat-datepicker #picker2></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field style="width:33.3%;"  appearance="fill">
+                <mat-label>Rejap</mat-label><!-- (selectionChange)="evaluarFechaRejap()" -->
+                <mat-select placeholder="Rejap" formControlName='rejap' >
+                    <mat-option>Rejap</mat-option>
+                    <mat-option *ngFor="let row of arrRejap" [(value)]="row.rejap">
+                        {{row.rejap}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field style="width:33.3%;" appearance="fill">
+                <mat-label>Fecha REJAP</mat-label>  <!--  (keyup)="pruebass(i)" formControlName= 'FechaIngreso' (dateChange)="calcularVacacionCorresponde()" -->
+                <input matInput [matDatepicker]="picker3" formControlName= 'dateRejap' >
+                <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
+                <mat-datepicker #picker3></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field style="width:33.3%;"  appearance="fill">
+                <mat-label>Declaracion Jurada</mat-label> <!-- (selectionChange)="evaluarFechaDeclaracion()" -->
+                <mat-select placeholder="Declaracion Jurada" formControlName='declaracion_jurada' >
+                    <mat-option>Declaracion Jurada</mat-option>
+                    <mat-option *ngFor="let row of arrDeclaracionJurada" [(value)]="row.deju">
+                        {{row.deju}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field style="width:33.3%;" appearance="fill">
+                <mat-label>Fecha Declaracion Jurada</mat-label>  <!--  (keyup)="pruebass(i)" formControlName= 'FechaIngreso' (dateChange)="calcularVacacionCorresponde()" -->
+                <input matInput [matDatepicker]="picker4" formControlName= 'dateDeclaracionJurada'>
+                <mat-datepicker-toggle matSuffix [for]="picker4"></mat-datepicker-toggle>
+                <mat-datepicker #picker4></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field style="width:33.3%;" appearance="fill">
+                <mat-label>Formulario incompatibilidad</mat-label>
+                <mat-select placeholder="Formulario incompatibilidad" formControlName='formulario_incompatibilidad'>
+                    <mat-option>Formulario incompatibilidad</mat-option>
+                    <mat-option *ngFor="let row of arrFormularioIncompatibilidad" [(value)]="row.in">
+                        {{row.in}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+            
+            <mat-form-field style="width:33.3%;" appearance="fill">
+                <mat-label>Fecha Vencimiento CI</mat-label>  <!--  (keyup)="pruebass(i)" formControlName= 'FechaIngreso' (dateChange)="calcularVacacionCorresponde()" -->
+                <input matInput [matDatepicker]="picker5" formControlName= 'ci_vigencia' >
+                <mat-datepicker-toggle matSuffix [for]="picker5"></mat-datepicker-toggle>
+                <mat-datepicker #picker5></mat-datepicker>
+            </mat-form-field>
+        </section>
+
+        <section mat-dialog-title class='siap-dialog-title1'>
+            <section>
+                <button mat-icon-button [disabled]='loading' matTooltip='Grabar' style="color: green;" color='primary' type= "submit">Grabar<mat-icon>save</mat-icon></button>
+            </section>
+        </section>
+        
+    </form>   
+</fieldset>

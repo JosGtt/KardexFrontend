@@ -1,0 +1,17 @@
+<section style='width: 100%;'>
+    <!-- <h1 mat-dialog-title>{{data.title}}</h1> -->
+    <h2>{{data.title}}</h2>
+    <section [innerHTML]="data.message"></section>
+    <section class='siap-content-align-right'>
+        <button mat-button color='accent' (click)='onPressConfirm()'>{{data.textButtonPrimary.toUpperCase()}}</button>
+        <button mat-button color='warn'  (click)='onPressCancel()' cdkFocusInitial> CANCELAR</button>
+    </section>
+</section>
+
+<!-- 
+    *** Ejemplo de uso ***
+
+    new MsgSiap(this.dialog).msgDialog({title: 'Mi titulo', message: '¿Está seguro?'}, 'Si', result => {
+      console.log('Retorna', result);
+    });
+-->

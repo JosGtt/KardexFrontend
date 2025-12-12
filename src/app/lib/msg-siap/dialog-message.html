@@ -1,0 +1,52 @@
+<section style='width: 100%;'>
+    <!-- <span mat-dialog-title>{{data.title}}</span> -->
+    <h2>{{data.title}}</h2>
+    <section mat-dialog-content >
+        <section style='width: 100%; text-align: center; margin: -1.5em 0 0.5em 0;' *ngIf="data.iconImage || data.icon || data.iconSiap">
+            <img style='width: 8em; height: 8em;' [src]="data.iconImage" *ngIf="data.iconImage && !data.icon && !data.iconSiap">
+
+            <!-- <mat-icon style='font-size: 7em; margin-left: -1em;' *ngIf="!data.iconImage && data.icon && !data.iconSiap">{{data.icon}}</mat-icon> -->
+            <mat-icon style='font-size: 7em; margin-left: -1em;'>print</mat-icon>
+
+            <!-- <mat-icon style='width: 5em; height: 7em;' *ngIf="!data.iconImage && !data.icon && data.iconSiap" [svgIcon]="data.iconSiap"></mat-icon> -->
+        </section>
+
+        <section [innerHTML]="data.message"></section>
+
+        <section class='link-program' *ngIf='data.messageLink' (click)='onPressLink()'>
+            {{data.messageLink}}
+        </section>
+    </section>
+    <section class='siap-content-align-right' mat-dialog-actions>
+        <section *ngIf="data.message.indexOf('msgsiap_') != -1">
+            <!-- TODO comment_jos on 2018-07-25: Este textarea tiene que estar oculto pero por el momento se lo dejó asi -->
+            <textarea readonly type="text" [(ngModel)]="data.messageCopy" #inputTarget style="width: 0px; height: 0px;"></textarea>
+            <button mat-icon-button color='accent' [ngxClipboard]="inputTarget">COPY</button>
+        </section>
+        <button mat-icon-button color='accent' mat-dialog-close>OK</button>
+    </section>
+</section>
+<style>
+    .link-program {
+        margin-top: 1em;
+        color: #006699;
+        cursor: pointer;
+        transition: all ease 1s;
+    }
+    .link-program:hover {
+        color: #5e92f3;
+        transition: all ease 1s;
+        -moz-transition: all ease 1s;
+        -o-transition: all ease 1s;
+        -webkit-transition: all ease 1s;
+        -ms-transition: all ease 1s;
+        /*text-shadow: 5px 0px 0px rgba(0, 0, 0, 0.9);*/
+    }
+</style>
+
+
+<!-- 
+    *** Ejemplo de uso ***
+
+    new MsgSiap(this.dialog).msg({title: 'Titulo', message: 'Mi mensaje'});
+-->

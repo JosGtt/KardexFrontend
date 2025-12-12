@@ -1,0 +1,46 @@
+#sectionTabla {
+    width: 56%;
+    margin: 0 auto;
+    padding-top: 2em;
+    margin-bottom: 1.5em;
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+    -moz-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+    -ms-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+    -o-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+    -webkit-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+#sectionTabla:hover {
+    box-shadow: 10px 20px 25px rgba(0, 0, 0, 0.5);
+    -moz-box-shadow: 10px 20px 25px rgba(0, 0, 0, 0.5);
+    -ms-box-shadow: 10px 20px 25px rgba(0, 0, 0, 0.5);
+    -o-box-shadow: 10px 20px 25px rgba(0, 0, 0, 0.5);
+    -webkit-box-shadow: 10px 20px 25px rgba(0, 0, 0, 0.5);
+}
+
+.example-tooltip-red {
+  background: #b71c1c;
+}
+.siap-grid {
+    width: 100%;
+}
+.mat-elevation-z1{
+    font-size: 1em;
+}
+table {
+    width: 100%;
+}
+
+/* Large devices (laptops/desktops, 992px and up) */
+@media only screen and (max-width: 992px), screen and (max-device-width: 992px) {
+    
+}
+ /* Medium devices (landscape tablets, 768px and up) */
+@media only screen and (max-width: 768px), screen and (max-device-width: 768px) {
+    #sectionTabla {
+        width: 90%;
+    }
+}
+@media only screen and (max-width: 600px), screen and (max-device-width: 600px) {
+    
+}

@@ -1,0 +1,47 @@
+<section id ="sectionTabla">
+    <app-siap-notification></app-siap-notification>
+    <section *ngIf="swCarga">
+        <mat-progress-bar  mode="indeterminate"></mat-progress-bar>
+    </section>
+    <br>
+    <mat-toolbar class='mat-elevation-z1' color="primary" style="width: 100%; background: #bd424f;">
+        <section style="width: 30%; text-align: left; color: honeydew;"> Lista de Unidades</section>
+        <section style="width: 69%; text-align: right; display: inline-block;"> 
+
+            <section id="contenedorBtnEditar">
+                <section class="card-container">
+                    <a class="card" target="_blank" rel="noopener">
+                        <button style="display: inline;"  mat-mini-fab color="green" matTooltip="Editar" matTooltipClass="example-tooltip-red" (click)="editar()"> 
+                            <mat-icon>edit</mat-icon>                    
+                        </button>
+                    </a>
+                </section>   
+            </section>
+
+            <section id="contenedorBtnEliminar">
+                <div class="card-container">
+                    <a class="card" target="_blank" rel="noopener">
+                        <button mat-mini-fab color="green" id="btnImprimi" matTooltip="Eliminar unidad" (click)="eliminar()"> 
+                            <mat-icon>delete</mat-icon>                    
+                        </button>
+                    </a>   
+                </div>   
+            </section>
+        </section>
+    </mat-toolbar>
+    
+    
+    <mat-card>
+        <section id='panelGrid'>
+            <app-grid-selection
+                [template]='dgTemplate'
+                [templateMobile]='dgTemplateMobile'
+                [model]='arrUnidad'
+                [multiSelect]='false'
+               > 
+            </app-grid-selection>
+        </section>
+    </mat-card>
+
+   
+</section>

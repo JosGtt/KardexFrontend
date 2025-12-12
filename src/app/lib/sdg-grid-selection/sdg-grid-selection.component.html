@@ -1,0 +1,132 @@
+<mat-toolbar class='mat-elevation-z1 siap-hide-mobile' *ngIf='titlesExtra.length'>
+    <table id='head-grid' class='siap-grid'>
+        <tr>
+            <td *ngFor='let temp of template; let i = index;' [ngStyle]="{width: temp.width, 'textAlign': temp.align}">
+                <span matTooltipPosition='left' [matTooltip]="temp.description">{{titlesExtra[i]}}</span>
+            </td>
+        </tr>
+    </table>
+</mat-toolbar>
+<mat-toolbar style="height: 50px; vertical-align: middle;" class='mat-elevation-z1 siap-hide-mobile'>
+    <table id='head-grid' class='siap-grid'>
+        <tr>
+            <td style="font-size: 15px; height: 18px; " *ngFor='let temp of template' [ngStyle]="{width: temp.width, 'textAlign': temp.align}">
+                <span matTooltipPosition='left' [matTooltip]="temp.description">{{temp.title}}</span>
+            </td>
+        </tr>
+    </table>
+</mat-toolbar>
+
+<section id='panel-lista' [ngStyle]="{height: height, overflowY: 'auto', overflowX: 'hidden'}">
+    <mat-selection-list class='mat-elevation-z1' [ngClass]="selectionInstant ? ['siap-list-selection-check-hide'] : []" [(ngModel)]='itemsSelect' (selectionChange)='onSelectionChangeList($event)'>
+                                                                                                         <!-- TODO Sergio Se añadio Filtro con PIPE -->
+                                                         <!--  Tamaño letra 14 estandar -->                                                <!-- | filterTabla:filterPost -->
+        <mat-list-option style="height: 61px; font-size: 14px;" role="option" *ngFor="let row of model"  [value]="row" class='siap-grid-item transicion' [@SiapAnimationGridFadeIn]="true" [ngStyle]="{'opacity': (buscar(row)) ? '1' : '0.4', 'transform': (buscar(row)) ? 'scale(1, 1)' : 'scale(0.98, 0.98)'}">
+            <!-- Escritorio -->
+            <section class='siap-grid siap-hide-mobile'>
+                <!--<table class='siap-grid' [ngStyle]="(buscar(row)) ? {borderBottom: 'solid #8daac5 4px'} : {}">--> <!--Esto es para underline en el row-->
+                <table class='siap-grid'>
+                    <tr>
+                        <!--<td><mat-icon *ngIf="buscar(row)" style='color: #45ad68;'>check_circle</mat-icon></td>-->
+                        <td   [ngStyle]="{width: temp.width, 'textAlign': temp.align}" *ngFor="let temp of template">
+                            {{row[temp.label]}}
+                        </td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Mobil -->
+            <section class='siap-hide-desktop'> <!-- Esconder tabla escritorio -->
+                <table style='width: 100%; text-align: left;'>
+                    <tr>
+                        <!--
+                            <td>
+                            <mat-icon *ngIf="buscar(row)" style='color: #45ad68;'>check_circle</mat-icon>
+                        </td>
+                        -->
+                        <td class='column-grid1-mobile'>
+                            <!-- Izquierda Arriba -->
+                            <span matLine style='color: #006699; font-size: 12px;'>
+                                {{templateMobile.LTLabel}} {{row[templateMobile.LT]}}
+                            </span>
+                        </td>
+                        
+                        <td class='rowNoImportante'>
+                            <!-- Deracha Ariiba -->
+                            <span matLine style='font-size: 12px'>
+                                {{templateMobile.RTLabel}}{{row[templateMobile.RT]}}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class='column-grid1-mobile rowNoImportante'>
+                            <!-- Abajo Izquierda-->
+                            <span matLine style='font-size: 12px'>
+                                {{templateMobile.LBLabel}}{{row[templateMobile.LB]}}
+                            </span>
+                        </td>
+                        <td class='rowNoImportante'>
+                             <!-- Abajo derecha-->   
+                            <span style='font-size: 12px'>
+                                {{templateMobile.RBLabel}}{{row[templateMobile.RB]}}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <!--
+                            <td>
+                            <mat-icon *ngIf="buscar(row)" style='color: #45ad68;'>check_circle</mat-icon>
+                        </td>
+                        -->
+                        <td class='column-grid1-mobile rowNoImportante'>
+                            <!-- Izquierda Arriba -->
+                            <span matLine style='font-size: 12px;'>
+                                {{templateMobile.LTLabelBotomI}} {{row[templateMobile.LTBotomI]}}
+                            </span>
+                        </td>
+                        
+                        <td class='rowNoImportante'>
+                            <!-- Deracha Ariiba -->
+                            <span matLine style='font-size: 12px'>
+                                {{templateMobile.RTLabelBotomD}}{{row[templateMobile.RTBotomD]}}
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </section>
+            <mat-divider></mat-divider>
+        </mat-list-option>
+    </mat-selection-list>
+
+    <section id='progress' style='text-align: center;' >
+        <mat-spinner style='margin: 0 auto;' *ngIf="loading"></mat-spinner>
+        <button mat-flat-button id='btnVerMas' color='primary' *ngIf="!loading && verMas" (click)='cargarXRango()'>Ver más<mat-icon>expand_more</mat-icon></button>
+    </section>
+</section>
+
+
+<!--
+********************** Ejemplo de uso **************************
+---------- HTML
+<siap-grid-selection
+    [template]='dgTemplateModelos'
+    [templateMobile]='dgTemplateMobileModelos'
+    [model]='arrModelos'
+    [filter]='txtBuscar.value'
+    [templateFilter]="['codigo', 'descrip']"
+    height='25em'>
+</siap-grid-selection>
+
+----------- TS
+public dgTemplateModelos: Array<SiapGridTemplate> = [
+    {title: 'Código', label: 'codigo', width: '40%', description: 'Código del modelo'},
+    {title: 'Descripción', label: 'descrip', width: '60%', description: 'Descripción del modelo'}
+];
+public dgTemplateMobileModelos: SiapGridTemplateMobile = {
+    LT: 'descrip',
+    LB: 'codigo'
+};
+public arrModelos = [];
+public arrModelosSelect = [];
+
+-->

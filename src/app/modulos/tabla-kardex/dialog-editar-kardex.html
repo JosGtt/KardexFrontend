@@ -1,0 +1,101 @@
+
+<section style='text-align: center;' *ngIf='loading'>
+    <mat-progress-bar mode="indeterminate" color='accent' style='margin-top: 0.6em;'></mat-progress-bar>
+    <span style='font-size: 0.7em;'>Espere un momento...</span>
+</section>
+
+<fieldset style="border-radius: 15px; margin-top: 1em;">  
+    <form novalidate (ngSubmit)="grabar()" [formGroup]="formDatosKardex" mat-dialog-content class='siap-content siap-dialog'>
+    
+        <section mat-dialog-title class='siap-dialog-title'>
+            <button mat-icon-button type='button' [disabled]='loading' (click)='onCancelarClick(null)'><mat-icon>backspace</mat-icon></button>
+            <section>
+                <span style = "font-size: 1.2em;"> Editar Datos Kardex </span>
+            </section>
+        </section>
+
+        <section class='siap-dialog-content'>
+
+            <mat-form-field id="strItem" appearance="fill">
+                <mat-label>Item</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName='item' (keypress)="validaSoloNumeros($event)" [maxlength]="50" required/>
+                <mat-error *ngIf="formDatosKardex.get('item').invalid">{{getErrorMensaje('item')}}</mat-error>
+                <mat-hint align="end">{{formDatosKardex.value.item?.length || 0}}</mat-hint>
+            </mat-form-field>    
+
+            <mat-form-field id="strPaterno" appearance="fill">
+                <mat-label>Apellido paterno</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName='ap_paterno' [maxlength]="50"/>
+                <mat-error *ngIf="formDatosKardex.get('ap_paterno').invalid">{{getErrorMensaje('ap_paterno')}}</mat-error>
+                <mat-hint align="end">{{formDatosKardex.value.ap_paterno?.length || 0}}</mat-hint>
+            </mat-form-field>    
+
+            <mat-form-field id="strMaterno" appearance="fill">
+                <mat-label>Apellido Materno</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName='ap_materno' [maxlength]="50"/>
+                <mat-error *ngIf="formDatosKardex.get('ap_materno').invalid">{{getErrorMensaje('ap_materno')}}</mat-error>
+                <mat-hint align="end">{{formDatosKardex.value.ap_materno?.length || 0}}</mat-hint>
+            </mat-form-field>    
+
+            <mat-form-field id="strNombre" appearance="fill">
+                <mat-label>Nombres</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName='nombres' [maxlength]="50" required/>
+                <mat-error *ngIf="formDatosKardex.get('nombres').invalid">{{getErrorMensaje('nombres')}}</mat-error>
+                <mat-hint align="end">{{formDatosKardex.value.nombres?.length || 0}}</mat-hint>
+            </mat-form-field>
+            
+            <mat-form-field id="strCI" appearance="fill">
+                <mat-label>CI</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName='ci' (keypress)="validaSoloNumeros($event)" [maxlength]="50" required/>
+                <mat-error *ngIf="formDatosKardex.get('ci').invalid">{{getErrorMensaje('ci')}}</mat-error>
+                <mat-hint align="end">{{formDatosKardex.value.ci?.length || 0}}</mat-hint>
+            </mat-form-field>
+            
+            <mat-form-field id="strFecha" appearance="fill" appDateFormat>
+                <mat-label>Fecha de Ingreso</mat-label>
+                <input matInput [matDatepicker]="picker" formControlName= 'fecha_ingreso'>
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker touchUi="true" #picker></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field id="strUnidadCargo" appearance="fill">
+                <mat-select  placeholder="Unidad" formControlName='unidad'  (openedChange)="myInput.focus()" (selectionChange)="funcionCargo()">
+                    <input style="height: 30px !important; padding: 10px !important;"  #myInput matInput placeholder="Buscar" focused="'true'" type="text" (keyup)="searchUnidad($event.target.value)" autocomplete="off" >
+                    <mat-divider></mat-divider>
+                    <mat-option >Ninguno</mat-option>
+                    <mat-option *ngFor="let row of selectUnidad" [(value)]="row.id">
+                        {{row.nombre}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field id="strCargo" appearance="fill">
+                <mat-select  placeholder="Cargo" formControlName='cargo'  (openedChange)="myInput.focus()">
+                    <input style="height: 30px !important; padding: 10px !important;"  #myInput matInput placeholder="Buscar" focused="'true'" type="text" (keyup)="search($event.target.value)" autocomplete="off" >
+                    <mat-divider></mat-divider>
+                    <mat-option >Ninguno</mat-option>
+                    <mat-option *ngFor="let row of selectCargo" [(value)]="row.id">
+                        {{row.nombre}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field id="strCAS" appearance="fill">
+                <mat-label>Certificado de calificacion Unica</mat-label>
+                <mat-select placeholder="Gestion" formControlName='cas'>
+                    <mat-option>Seleccion CAS</mat-option>
+                    <mat-option [value]="row.id" *ngFor="let row of arrCAS" >
+                        {{row.gestionNumeral}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </section>
+        <fieldset style="border-radius: 45px; width: 8em; height:0.8em; padding-bottom: 3.5em;"> 
+            <section mat-dialog-title class='siap-dialog-title1'>
+                <section>
+                    <button mat-icon-button [disabled]='loading' matTooltip='Grabar' style="color: green;" color='primary' type= "submit">Grabar<mat-icon>save</mat-icon></button>
+                </section>
+            </section>
+        </fieldset>
+    </form>
+</fieldset>

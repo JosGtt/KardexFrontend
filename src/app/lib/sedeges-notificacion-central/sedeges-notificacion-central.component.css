@@ -1,0 +1,22 @@
+#panel-notification {
+    width: 20em;
+    height: 10em;
+    /* Verde #218C81 // background-color: rgba(41, 127, 224, 0.8); */
+    background-color: rgba(33, 140, 129, 0.8);
+    color: #FFFFFF;
+    position: fixed;
+
+    z-index: 101;
+    padding: 1em;
+    box-sizing: border-box;
+    top: 0.5em;
+    left: 0.5em;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -khtml-user-select: none;
+    -ms-user-select:none;
+}
+#contenido {
+    font-size: 0.9em;
+    padding-left: 2em;
+}

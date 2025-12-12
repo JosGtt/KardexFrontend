@@ -1,0 +1,48 @@
+
+
+<section style='text-align: center;' *ngIf='loading'>
+    <mat-progress-bar mode="indeterminate" color='accent' style='margin-top: 0.6em;'></mat-progress-bar>
+    <span style='font-size: 0.7em;'>Espere un momento...</span>
+</section>
+
+<fieldset style="border-radius: 15px; margin-top: 1em;">  
+    <form novalidate (ngSubmit)="grabar()" [formGroup]="formACuentaQueda" mat-dialog-content class='siap-content siap-dialog'>
+
+        <section mat-dialog-title class='siap-dialog-title'>
+            <button mat-icon-button type='button' [disabled]='loading' (click)='onCancelarClick(null)'><mat-icon>backspace</mat-icon></button>
+            <section>
+                <span style = "font-size: 0.8em;"> Actualizar A cuenta Queda </span>
+            </section>
+        </section>
+
+        <section class='siap-dialog-content'>
+            <!--<section>
+                <span> De acuerdo a la fecha de ingreso <span style="color: green;"> {{fecha_ingreso }} </span>  y al CAS <span style="color: green;"> {{cas}} </span>  le Corresponde <span style="color: green;"> {{formUpdateGestion.get("corresponde").value}} </span>   dias de Vacación </span>
+            </section>-->
+            <mat-form-field style="width: 50%; display: inline-block;" appearance="fill">
+                <mat-label>A cuenta</mat-label>  <!--  (keyup)="pruebass(i)"-->    <!-- (keyup)="verificarACuentaVacacion()" || verificarACuentaVacacion() -->
+                <input matInput  placeholder="A cuenta" formControlName='aCuenta' autocomplete="off" (keypress)="validaSoloNumeros($event) || verificarACuentaVacacion()" (keyup)="verificarACuentaVacacion()" [maxlength]="10" required>
+                <!-- <mat-error style="font-size: 8px;">{{getErrorMessages('integrantesFamilia', i)}}</mat-error> -->
+                <!-- <mat-hint align="end">{{formRegistro.value.integrantesFamilia?.length || 0}}</mat-hint> -->
+            </mat-form-field>
+
+            <!-- <button style="display: inline-block;" matTooltip="Actualizar dato queda" mat-icon-button (click)="calcularQueda()"><mat-icon>cached</mat-icon></button> -->
+
+            <mat-form-field style="width: 50%; display: inline-block;" appearance="fill">
+                <mat-label>Queda</mat-label> <!-- (keyup)="validarQueda(i)"  style="background: #F5F5F5; border-bottom-color: black ;"--> 
+                <input matInput  placeholder="Queda" formControlName='queda' autocomplete="off" (keypress)="validaSoloNumeros($event)"  [maxlength]="10" required>
+                <!-- <mat-error style="font-size: 8px;">{{getErrorMessages('integrantesFamilia', i)}}</mat-error> -->
+                <!-- <mat-hint align="end">{{formRegistro.value.integrantesFamilia?.length || 0}}</mat-hint> -->
+            </mat-form-field>
+        </section>
+
+        <fieldset style="border-radius: 45px; width: 8em; height:0.8em; padding-bottom: 3.5em;"> 
+            <section mat-dialog-title class='siap-dialog-title1'>
+                <section>
+                    <button mat-icon-button [disabled]='loading' matTooltip='Grabar' style="color: green;" color='primary' type= "submit">Grabar<mat-icon>save</mat-icon></button>
+                </section>
+            </section>
+        </fieldset>
+    </form>
+
+</fieldset>

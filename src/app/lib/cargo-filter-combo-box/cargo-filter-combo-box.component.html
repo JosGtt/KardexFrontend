@@ -1,0 +1,27 @@
+
+
+
+<mat-select #cmptPersonaFilter [placeholder]='placeholder' [(ngModel)]='ngmPersona' (ngModelChange)="updateChanges()" (click)='cbxPersonaClick()' [required]='required' [disabled]='disabled'>
+    <!-- Cuando es vacio y se tiene que cargar por defecto todo vacio -->
+    <mat-select-search [formControl]="fcTextFilter" (actionEnter)='ngmPersona = null; arrCargo = []; updateChanges(); cargar(true);'></mat-select-search>
+
+    <mat-option *ngFor="let row of obsFiltroPersona | async" [value]='row.id'>
+        <!-- Seccion de imagen Por el momento no habilitado, habilitar para fututo desarrollo -->
+        <!-- <section *ngIf='image' style='width: 4em; height: 4em; display: inline-block; vertical-align: middle; padding: 0.3em; box-sizing: border-box;'>
+            <siap-image-preload [src]="row.image" [round]='true' [animate]='false' srcError='assets/img/icon-no-image-person.png'></siap-image-preload>
+        </section> -->
+
+        <section style='display: inline-block; vertical-align: middle;'>
+            <span style='color: #006699;'>{{row.nom_cargo}}</span>
+            <!-- <span style='color: #FF6600; font-weight: bolder;'> | </span>{{row.nombre_completo}} -->
+        </section>
+    </mat-option>
+
+    <!-- <section id='content-loading' *ngIf='loading'>
+        <mat-progress-spinner [diameter]='25' mode='indeterminate' color='primary'></mat-progress-spinner><span>Buscando más registros</span>
+    </section> -->
+
+   <!--  <button *ngIf='!loading && arrPersona.length != maxItemsPersona' mat-flat-button color='primary' style='width: 100%' (click)='cargar()'><mat-icon>expand_more</mat-icon> Ver más</button>
+
+    <button *ngIf='!loading && buttonAdd' mat-flat-button style='width: 100%; background: #009966; color: #FFF;' (click)='onPressButtonAdd()'><mat-icon>add</mat-icon> Adicionar {{placeholder?.toLowerCase()}}</button> -->
+</mat-select>

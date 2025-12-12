@@ -1,0 +1,82 @@
+
+
+<section style='text-align: center;' *ngIf='loading'>
+    <mat-progress-bar mode="indeterminate" color='accent' style='margin-top: 0.6em;'></mat-progress-bar>
+    <span style='font-size: 0.7em;'>Espere un momento...</span>
+</section>
+
+<fieldset style="border-radius: 15px; margin-top: 1em;">  
+    <form novalidate (ngSubmit)="grabar()" [formGroup]="formUsuario" mat-dialog-content class='siap-content siap-dialog'>
+        <section mat-dialog-title class='siap-dialog-title'>
+            <button mat-icon-button type='button' [disabled]='loading' (click)='onCancelarClick(null)'><mat-icon>backspace</mat-icon></button>
+            <!-- <span>{{data.id ? 'Modificar' : 'Nuevo'}} tipo de atributo</span> -->
+            <section>
+                <span style = "font-size: 0.8em;"> EDITAR USUARIO </span>
+            </section>
+        </section>
+        <section class='siap-dialog-content'>
+                <mat-form-field id="strPaterno">
+                    <mat-label>Paterno</mat-label>
+                    <input matInput type="text" autocomplete='off' placeholder="Paterno" formControlName="paterno" [maxlength]="100" required/>
+                    <mat-error *ngIf="formUsuario.get('paterno')">{{getErrorMessages('paterno')}}</mat-error>    
+                    <mat-hint align="end">{{formUsuario.value.paterno?.length || 0}}/ {{maxLenghtTxtDescrip}} </mat-hint>
+                </mat-form-field>
+
+                <mat-form-field id="strMaterno">
+                    <mat-label>Materno</mat-label>
+                    <input matInput type="text" autocomplete='off' placeholder="Materno" formControlName="materno" [maxlength]="100" required/>
+                    <mat-error *ngIf="formUsuario.get('materno')">{{getErrorMessages('materno')}}</mat-error>    
+                    <mat-hint align="end">{{formUsuario.value.materno?.length || 0}}/ {{maxLenghtTxtDescrip}}</mat-hint>
+                </mat-form-field>
+
+                <mat-form-field id="strNombre">
+                    <mat-label>Nombre</mat-label>
+                    <input matInput type="text" autocomplete='off' placeholder="Nombre" formControlName="nombre" [maxlength]="100" required/>
+                    <mat-error *ngIf="formUsuario.get('nombre')">{{getErrorMessages('nombre')}}</mat-error>    
+                    <mat-hint align="end">{{formUsuario.value.nombre?.length || 0}}/ {{maxLenghtTxtDescrip}}</mat-hint>
+                </mat-form-field>
+
+                <mat-form-field id="strCI">
+                    <mat-label>CI</mat-label>
+                    <input matInput type="text" autocomplete='off' placeholder="C.I." formControlName="ci" [maxlength]="100" required/>
+                    <mat-error *ngIf="formUsuario.get('ci')">{{getErrorMessages('nombre')}}</mat-error>    
+                    <mat-hint align="end">{{formUsuario.value.ci?.length || 0}}/ {{maxLenghtTxtDescrip}}</mat-hint>
+                </mat-form-field>
+
+
+                <mat-form-field id="strEXP" appearance="fill">
+                    <mat-label>Expedido</mat-label>
+                    <mat-select  placeholder="Expedido" formControlName='exp'>
+                        <mat-option>Expedido</mat-option>
+                        <mat-option *ngFor="let row of arrExpedido" [(value)]="row.exp">
+                            {{row.exp}}                      
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field id="cbxTipoUsuario" appearance="fill">
+                    <mat-label>Tipo de Usuario</mat-label>
+                    <mat-select placeholder='Tipo de usuario' formControlName='tipoUsuario' required>
+                        <mat-option> Tipo de Usuario </mat-option>
+                        <mat-option *ngFor="let row of arrTipoUsuario" [value]="row.id"> 
+                            {{row.tipo}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="formUsuario.get('tipoUsuario').invalid">{{getErrorMessages('tipoUsuario')}} </mat-error>
+                </mat-form-field>
+
+        </section>
+         
+         <fieldset style="border-radius: 45px; width: 8em; height:0.8em; padding-bottom: 3.5em;"> 
+            <section mat-dialog-title class='siap-dialog-title1'>
+                <section>
+                    <button mat-icon-button [disabled]='loading' matTooltip='Grabar' style="color: #218C81;" type= "submit">Grabar<mat-icon>save</mat-icon></button>
+                </section>
+            </section>
+        </fieldset>
+        
+    </form>
+</fieldset>
+
+<!-- <mat-card id="sectionMat"> 
+</mat-card> -->

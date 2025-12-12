@@ -1,0 +1,10 @@
+#content-loading > * {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0.5em;
+}
+#content-loading {
+    font-size: 1.2em;
+    text-align: center;
+    background: #CCCCCC;
+}

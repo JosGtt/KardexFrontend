@@ -1,0 +1,36 @@
+<section id ="sectionTabla">
+    <app-siap-notification></app-siap-notification>
+    <mat-toolbar class='mat-elevation-z1'  style=" background: #bd424f; color: honeydew; width: 100%; height: 50px">
+        <section style="width: 30%; text-align: left;"> Lista de Usuarios  </section>
+            <!--  -->
+            <section style="width:69%; text-align: right;">
+            <button mat-mini-fab color="green" matTooltip="Editar usuario" matTooltipClass="example-tooltip-red" (click)="editar()"> 
+                <mat-icon>edit</mat-icon>                    
+            </button>
+            <!-- (click)="eliminar()"  -->
+            <button mat-mini-fab color="green" matTooltip="Eliminar usuario" matTooltipClass="example-tooltip-red" (click)="eliminar()"> 
+                <mat-icon>remove_circle</mat-icon>                    
+            </button>
+            <!--<button mat-mini-fab color="green" matTooltip="Actualizar estado" matTooltipClass="example-tooltip-red" (click)="actualizar()" > 
+                <mat-icon>verified</mat-icon>
+            </button>-->
+            <!-- (click)="cambiarContrasenia()" -->
+            <button mat-mini-fab color="green" matTooltip="Cambiar contraseña" matTooltipClass="example-tooltip-red" (click)="cambiarContrasenia()">
+                <mat-icon>vpn_key</mat-icon>
+            </button>
+        </section>
+    </mat-toolbar> 
+
+    <mat-card> 
+        <section id='panelGrid'>
+            <app-grid-selection
+                [template]='dgTemplate'
+                [templateMobile]='dgTemplateMobile'
+                [model]='tablaUsuarios'
+                [multiSelect]='false'
+                > 
+            </app-grid-selection>
+        </section>
+    </mat-card>
+
+</section>

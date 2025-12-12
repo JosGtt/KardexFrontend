@@ -1,0 +1,221 @@
+
+<section style = "width: 97%; margin: 0 auto; "> 
+    <app-siap-notification></app-siap-notification> <!-- color="primary"  background: #BE1E2D; -->
+    <mat-toolbar  style= "text-align: center; width: 97%;  background: #c42736; position:fixed; z-index:100;" id="swCambioR"> 
+        <img src="assets/fotoLogoSedeges1.png" style="display: inline-block; vertical-align: middle;"  width="55px" height="55px"  alt="Imagen Archivo la paz">
+        <div class="card-container">
+            <a class="card" target="_blank" rel="noopener">
+                <button mat-button (click)="bienvenida()" style="color:honeydew"><mat-icon>home_work</mat-icon>Bienvenida</button>
+            </a>
+        </div>
+
+        <div class="card-container">
+            <a class="card" target="_blank" rel="noopener">
+                <button  style ="transition: all 0.2s ease-in-out; color:honeydew " mat-button [matMenuTriggerFor]="aboveMenu"><mat-icon>receipt</mat-icon>Kardex</button>
+            </a>
+        </div>
+        <mat-menu #aboveMenu="matMenu" yPosition="above">
+            <button mat-menu-item (click)="crearUsuarioKardex()"><mat-icon>note_add</mat-icon>Crear</button>
+            <button mat-menu-item (click)="verTablaKardex()"><mat-icon>grid_on</mat-icon>Tabla de Kardex</button>
+            <button mat-menu-item (click)="verTablaKardexRetirados()"><mat-icon>grid_on</mat-icon>Tabla de Funcionarios Retirados</button>
+            <button mat-menu-item (click)="verTablaVacaciones()"><mat-icon>card_travel</mat-icon>Tabla de Vacaciones</button>
+        </mat-menu>
+
+        <div class="card-container">
+            <a class="card" target="_blank" rel="noopener">
+                <button  style ="transition: all 0.2s ease-in-out; color:honeydew " mat-button [matMenuTriggerFor]="beforeMenu"><mat-icon>receipt</mat-icon>Documentos</button>
+            </a>
+        </div>
+
+        <mat-menu #beforeMenu="matMenu" xPosition="before">
+            <button mat-menu-item (click)="crearDocumento()"><mat-icon>note_add</mat-icon>Crear Documentos</button>
+            <button mat-menu-item (click)="tablaDocumento()"><mat-icon>grid_on</mat-icon> Tabla de Documentos</button>
+        </mat-menu>
+
+        
+        <div class="card-container" *ngIf="swAdmin == 2">
+            <a class="card" target="_blank" rel="noopener"> <!-- *ngIf="swAdmin == 2" // Es para usuario SIstemas-->
+                <button mat-button [matMenuTriggerFor]="afterMenu" style="color: honeydew;" ><mat-icon>perm_identity</mat-icon> Usuario</button>
+            </a>
+        </div>
+        
+        <mat-menu #afterMenu="matMenu" xPosition="after"> <!-- (click)="crearUnidad()" (click)="tablaUnidad()" -->
+            <button mat-menu-item (click)="addUsuario()" ><mat-icon>supervisor_account</mat-icon>Crear Usuario</button>
+            <button mat-menu-item (click)="tablaUsuario()"><mat-icon>grid_on</mat-icon>Tabla Usuario</button>
+        </mat-menu>
+
+
+        <!-- En proceso para desarrollo para agregar las Unidades -->
+                <div class="card-container" >
+                    <a class="card" target="_blank" rel="noopener">
+                        <button mat-button [matMenuTriggerFor]="unidad" style="color: honeydew;" ><mat-icon>holiday_village</mat-icon> Unidades</button>
+                    </a>
+                </div>
+
+                <mat-menu #unidad="matMenu" xPosition="unidad">
+                    <button mat-menu-item (click)="CrearUnidad()">Crear Unidad</button>
+                    <button mat-menu-item (click)="TablaUnidad()" >Tabla Unidad</button>
+                </mat-menu> 
+
+                <div class="card-container" >
+                    <a class="card" target="_blank" rel="noopener">
+                        <button mat-button [matMenuTriggerFor]="cargo" style="color: honeydew;" ><mat-icon>holiday_village</mat-icon> Cargos</button>
+                    </a>
+                </div>
+
+                <mat-menu #cargo="matMenu" xPosition="cargo">
+                    <button mat-menu-item (click)="CrearCargo()">Crear Cargo</button>
+                    <button mat-menu-item (click)="TablaCargo()" >Tabla Cargo</button>
+                </mat-menu> 
+
+
+<!-- app-tabla-usuario -->
+            <!-- Dar Espacio para el costado para cerrar sesion-->
+        <span class="example-spacer"></span>
+
+        <!-- <img src="assets/sedeges_peque.png" style="display: inline-block; vertical-align: middle;"  width="100px" height="100px"  alt="Imagen Archivo la paz"> -->
+        <button mat-raised-button id="displayMax" (click)="cerrar()"> Cerrar Sesion </button>
+    
+    </mat-toolbar>
+
+    <section style="margin-left: 0em; margin-top: 0.5em; display: block; padding-top: 5em; margin-top: 0.5em; background: #ececcd;">
+        &nbsp; &nbsp; 
+        <p style="color: #2B763B; display: inline-block; font-style: oblique; font-weight: bold;"> 
+            Usuario:
+        </p> 
+        &nbsp; <p style="color: black; display: inline-block;" >  {{nombreUsuario}} </p>
+        &nbsp; &nbsp;
+        <p style="color:  #2B763B; display: inline-block; font-style: oblique; font-weight: bold;"> Unidad: </p> &nbsp; <p style="color: black; display: inline-block;" > Kardex </p>
+    </section>
+
+    <mat-divider></mat-divider>
+    <!-- <mat-toolbar style= "text-align: left; position:fixed; z-index:100; background: #218C81; color: beige;" id="swCambioP">     
+        <img src="assets/fotoLogoSedeges1.png" style="display: inline-block; vertical-align: middle;"  width="55px" height="55px"  alt="Imagen Archivo la paz">
+        
+        <button mat-button [matMenuTriggerFor]="aboveMenu2"><mat-icon>menu</mat-icon><span>Menu</span> </button>
+        <mat-menu #aboveMenu2="matMenu" yPosition="above" id= "posicionMenuMovil">
+            <button mat-menu-item (click)="bienvenida()">Bienvenido</button>
+            <button mat-menu-item (click)="crearArchivo()">Crear Archivo</button>
+            <button mat-menu-item (click)="verTabla()">Ver Tabla Archivos</button>
+            <button mat-menu-item *ngIf="swAdmin == 2" (click)="verAnadirUsuario()">Crear Usuario</button>
+            <button mat-menu-item *ngIf="swAdmin == 2" (click)="verTablaUsuario()">Tabla Usuario</button>
+            <button mat-menu-item *ngIf="swAdmin == 2" (click)="crearUnidad()">Crear Unidad</button>
+            <button mat-menu-item *ngIf="swAdmin == 2" (click)="tablaUnidad()">Ver Tabla Unidad</button>
+        </mat-menu>
+        
+        <button mat-mini-fab color="green" (click)="cerrar()" > 
+            <mat-icon>close</mat-icon>                    
+        </button>
+    </mat-toolbar>-->
+    
+    
+    <!-- TODO Sergio Morga  Seccion de Bienvenida -->
+
+    <section id = "strTitulo" *ngIf="item == 1">  <!-- Color de imagen  *ngIf="item == 1"-->
+        <!-- <h1 id ="tituloBienvenida"> Bienvenido al Sistemas de Kardex </h1> -->
+        
+        <section @enterState>
+            <img mat-card-image  src="assets/fondoTransparenciaSuperMenorJ.png" 
+            style="display:block; margin:0 auto; vertical-align: middle; width: 250px; height: 100px;  padding-top: 0.5em;"   
+            alt="Imagen Archivo la paz">
+
+        </section>
+        
+        <section @enterState>
+            <img mat-card-image  src="assets/kardexP.png" alt="Imagen Kardex La paz" style="margin: 0 auto; display: block; width: 400px; height:300px;">
+        </section>
+        
+        <!-- <section id = "sectionGrafico" ></section> -->
+        <!-- <img mat-card-image id= "imgBienvenida" src="assets/computadora.png" alt="Imagen"> -->
+        <!-- <img mat-card-image id= "imgBienvenida" src="assets/fondoTransparencia.png" alt="ImagenDeTransparencia"> -->
+    </section >
+
+    <!-- -->
+    <!-- TODO Sergio Morga Seccion de creacion de datos funcionarios  -->
+    <section id="strCrearKardex" *ngIf="item == 2">
+        <app-crear-archivo-kardex
+            [itemHabilitar]='item'
+            [nombreUsuario]='nombreUsuario'
+            [swAdmin]='swAdmin'
+        ></app-crear-archivo-kardex>
+    </section>
+    <!-- TODO Sergio Morga Seccion de tablas de Kardex -->
+    <section id="strTablaKardex" *ngIf="item == 3">
+        <app-tabla-kardex></app-tabla-kardex>
+    </section>
+
+    <section id="strTablaKardexRetirados" *ngIf="item == 7">
+        <app-tabla-kardex-retirados></app-tabla-kardex-retirados>
+        <!-- <app-tabla-kardex></app-tabla-kardex> -->
+    </section>
+
+    <section id="strTablaKardexVacacion" *ngIf="item == 4">
+        <app-tabla-vacacion-kardex></app-tabla-vacacion-kardex>
+    </section>
+
+    <!-- 5 para crear Documento-->
+    <section id="strDocumentosKardex" *ngIf="item == 5">
+        <app-crear-documentos-kardex></app-crear-documentos-kardex>
+    </section>
+
+    <!-- 6 para la tabla del Documento-->
+    <section *ngIf="item == 6">
+        <app-crear-tabla-documentos-kardex></app-crear-tabla-documentos-kardex>
+    </section>
+
+    <section id ="strUsuario" *ngIf="item == 8">
+        <app-add-usuario></app-add-usuario>
+    </section>
+
+    <section id="strTablaUsuario" *ngIf="item == 9">
+        <app-tabla-usuario></app-tabla-usuario>
+    </section>
+
+    <section id ="strUsuario" *ngIf="item == 10">
+        <app-crear-unidad></app-crear-unidad>
+    </section>
+
+    <section id="strTablaUsuario" *ngIf="item == 11">
+        <app-tabla-unidad></app-tabla-unidad>
+    </section>
+
+    <section id ="strUsuario" *ngIf="item == 12">
+        <app-crear-cargo></app-crear-cargo>
+    </section>
+
+    <section id="strTablaUsuario" *ngIf="item == 13">
+        <app-tabla-cargo></app-tabla-cargo>
+    </section>
+
+
+    <!-- PIE DEL SISTEMA DE ARCHIVOS background: #BE1E2D; --> 
+    <mat-toolbar  style= "text-align: center; width: 100%; height: 5.8em;  background: #c42736; vertical-align: middle;"> 
+        <section style="display: inline-block !important; width: 10%; vertical-align: middle;">
+            <span style="font-size: 15px; height: 13px; display: block; color: honeydew;"> OFICINA CENTRAL </span>
+            <span style="font-size: 15px; height: 13px; display: block; color: honeydew;"> SEDEGES </span>
+            <img src="assets/escudolapazK.png" style="display: inline-block; vertical-align: middle; margin-top: 0.7em;"  width="55px" height="55px"  alt="Imagen Archivo la paz">
+
+        </section>
+        <section style=" display: inline-block; width: 75%; height: 4em; margin-bottom: 1.2em;">
+            <span style="font-size: 15px; height: 14px; display: block; color: honeydew;">SISTEMA DE KARDEX</span>
+            <span style="font-size: 15px; height: 14px; display: block; color: honeydew;">SEDEGES</span>
+            <span style="font-size: 11px; height: 14px; display: block; color: honeydew;">Servicio Departamental de Gestion Social</span>
+            <span style="font-size: 11px; height: 14px; display: block; color: honeydew;">Desarrolladores: Tec. Mariela Ponce Campos, Lic. Sergio Gary Morga Liuca </span>
+            <span style="font-size: 11px; height: 14px; display: block; color: honeydew;">Gestion: 2021</span>
+            <span style="font-size: 11px; height: 14px; display: block; color: honeydew;">Navegador recomendado Google Chrome</span>
+        </section>
+        <section style="display: inline-block; width: 15%; height: 3em; vertical-align: middle;">
+            <img src="assets/fotoLogoSedeges1.png" style="display: inline-block; vertical-align: middle;"  width="55px" height="55px"  alt="Imagen Archivo la paz"> 
+                
+        </section>        
+    </mat-toolbar>
+</section>
+
+
+<!-- <div class="card-container">
+    <a class="card" target="_blank" rel="noopener" href="https://angular.io/tutorial">
+      <svg class="material-icons" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+      <span>Bienvenida</span>
+      <svg class="material-icons" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>    
+    </a>
+</div> -->

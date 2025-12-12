@@ -1,0 +1,38 @@
+<mat-card id="sectionUsuario" @enterState>
+    <!--  Verde 218C81 Rojo BE1E2D    background: Verde #218C81;  Rojo #BE1E2D;  color="primary" -->
+<mat-toolbar  style="font-size: 1.2em; background: #bd424f; color: honeydew; height: 2em;" > Crear Cargo </mat-toolbar>
+<fieldset style="border-radius: 15px;">
+    <form (ngSubmit)="anadirArchivoKardex()" [formGroup]='formKardex'>    
+       
+        <mat-form-field style="width: 50%;" appearance="fill" >
+            <mat-label>Unidad</mat-label> <!-- (selectionChange)="funcionCargo()" -->
+            <mat-select  placeholder="Unidad" formControlName='idUnidad' (openedChange)="myInput.focus()" > <!-- (keypress)="funcionCargo()"-->
+            <input style="height: 30px !important; padding: 10px !important;" #myInput matInput placeholder="Buscar" focused="'true'" type="text"  (keyup)="searchUnidad($event.target.value)" autocomplete="off" >
+            <mat-divider></mat-divider>
+            <mat-option >Ninguno</mat-option>
+            <mat-option *ngFor="let row of selectUnidad" [(value)]="row.id">
+                {{row.nombre}}
+            </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field style="width: 50%;" appearance="fill">
+            <mat-label>Cargo</mat-label>
+            <input matInput type="text" autocomplete="off" formControlName='nombre'  [maxlength]="200" required/>
+            <!-- <mat-error *ngIf="formKardex.get('ci').invalid">{{getErrorMensaje('ci')}}</mat-error> -->
+            <!-- <mat-hint align="end">{{formKardex.value.ci?.length || 0}}</mat-hint> -->
+        </mat-form-field>
+
+
+        <section style="width: 100%; text-align: center;">
+            <div class="card-container">
+                <a class="card" target="_blank" rel="noopener">
+                    <button mat-raised-button type='submit'  style="background: #bd424f; width: 100%; color: honeydew;" >
+                    <mat-icon>create_new_folder</mat-icon>Crear Nuevo Cargo
+                    </button>
+                </a>
+            </div>
+        </section>        
+    </form>   
+</fieldset>
+</mat-card>

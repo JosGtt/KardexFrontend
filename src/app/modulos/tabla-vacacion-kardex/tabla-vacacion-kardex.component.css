@@ -1,0 +1,242 @@
+#sectionTabla {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.example-form {
+    min-width: 150px;
+    max-width: 500px;
+    width: 100%;
+  }
+  
+  .example-full-width {
+    width: 100%;
+}
+
+.mat-elevation-z1{
+    font-size: 1em;
+}
+#sectionFiltro{
+    width: 100%;
+    margin: 0 auto;
+    background: #ececcd;
+    text-align: center;
+    /* background: white; */
+}
+
+#filterPaterno,
+#filterMaterno,
+#filterNombre{
+    width: 10%;
+}
+
+#filterFecha, #filterFechaFinal{
+    width: 13%;
+}
+#strclearDate{
+    width: 10%;
+}
+/* Anchura de filtros */
+    #filterPaterno{
+        width: 13%;
+    }
+    #filterMaterno{
+        width: 13%;
+    }
+    #filterNombre{
+        width: 13%;
+    }
+    #filterCI{
+        width: 10%;
+    }
+    #filterFecha{
+        width: 13%;
+    }
+    #filterCAS{
+        width: 10%; 
+    }
+    #strclearDate {
+        width: 2%;
+        color: honeydew; 
+        background: seagreen; 
+        vertical-align: 5px;
+        height: 45px;
+    }
+    #filterEstado{
+        width: 10%;
+    }
+    #searchButton{
+        vertical-align: 6px; 
+        color: honeydew; 
+        background: #a13a44; 
+        height: 3.2em; 
+        width: 10%;
+    }
+/* Fin Filtro de Anchura */
+
+#idSpanFiltroDetalle {
+    display: inline-block;
+    color: #2B763B; 
+    font-style: oblique; 
+    font-weight: bold; 
+    width: 30%;
+    vertical-align: 0.5em;   
+}
+
+#strFechaInicial {
+    width: 15%;
+}
+#strFechaFinal {
+    width: 15%;
+}
+#limpiezaBoton{
+    vertical-align: 9px; 
+    color: honeydew; 
+    background: #218C81;
+     height: 3.2em; 
+     width: 10%;
+}
+
+
+table {
+    width: 100%;
+}
+#btnImprimi:hover {
+    box-shadow: 10px 20px 25px rgba(0, 0, 0, 0.5);
+    -moz-box-shadow: 10px 20px 25px rgba(0, 0, 0, 0.5);
+    -ms-box-shadow: 10px 20px 25px rgba(0, 0, 0, 0.5);
+    -o-box-shadow: 10px 20px 25px rgba(0, 0, 0, 0.5);
+    -webkit-box-shadow: 10px 20px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* TODO Mariela Ancho de titulo gestiones */
+#head-grid {
+    width: 97%;
+    padding-top: 0.7em;
+}
+.siap-grid {
+    width: 100%;
+}
+
+/**/
+.card-container .card:not(:last-child) {
+   /*  margin-right: 0; */
+   display: inline-block;
+  }
+.card svg.material-icons path {
+    fill: #888;
+  }
+.card {
+    border-radius: 10px;
+   /* border: 1px solid #eee;
+    background-color: #fafafa;*/
+  /*  height: 30px;
+    width: 30px;*/
+    display: inline-block;
+    /* margin: 0 8px 16px; */
+    /* padding: 16px; */
+    
+   /* justify-content: center;
+    align-items: center;*/
+    transition: all 0.2s ease-in-out;
+    line-height: 24px;
+    vertical-align: middle;
+    
+    
+  }
+  .cardKardex {
+    border-radius: 4px;
+   /* border: 1px solid #eee;
+    background-color: #fafafa;*/
+    height: 30px;
+    width: 30px;
+    /* margin: 0 8px 16px; */
+    /* padding: 16px; */
+    /* display: flex;
+    flex-direction: row; */
+    /* justify-content: center; */
+   /*  align-items: center; */
+    transition: all 0.2s ease-in-out;
+    line-height: 24px;
+  }
+
+  .card-container .card:not(.highlight-card):hover {
+    transform: translateY(-3px);
+    display: inline-block;
+    box-shadow: 0 4px 17px rgba(0, 0, 0, 0.35);
+  }
+  .card-container .card:not(.highlight-card):hover .material-icons path {
+    fill: rgb(105, 103, 103);
+  }
+  /**/
+/* Large devices (laptops/desktops, 992px and up) */
+@media only screen and (max-width: 992px), screen and (max-device-width: 992px) {
+    #filterNombre{
+        width: 16%;
+    }
+    #filterCAS{
+        width: 8%; 
+    }
+    #button{
+        width: 15%;
+    }
+}
+ /* Medium devices (landscape tablets, 768px and up) */
+@media only screen and (max-width: 768px), screen and (max-device-width: 768px) {
+    #sectionTabla {
+        width: 100%;
+    }
+    #filterDetalle{
+        width: 100%;
+    }
+    #filterGestion, #button{
+        width: 20%;
+    } 
+    #filterResponsable{
+        width: 80%;
+    }
+    #filterUnidad {
+        width: 80%;
+    }
+    #filterDetalleRapido {
+        width: 60%;
+        margin: 0 auto;
+    }
+
+    #idSpanFiltroDetalle {
+        vertical-align: -0.5em; 
+        width: 40%; 
+    }
+    #strFechaInicial{
+        width: 40%;
+    }
+    #strFechaFinal{
+        width: 40%;
+    } 
+    #limpiezaBoton{
+        vertical-align: 9px; 
+        color: honeydew; 
+        background: #218C81;
+         height: 3.2em; 
+         width: 20%;
+    }
+    
+}
+@media only screen and (max-width: 600px), screen and (max-device-width: 600px) {
+    #idSpanFiltroDetalle {
+        vertical-align: -1em; 
+    }   
+    #strFechaInicial{
+        width: 35%;
+    }
+    #strFechaFinal{
+        width: 35%;
+    } 
+    #limpiezaBoton{
+        vertical-align: 9px; 
+        color: honeydew; 
+        background: #218C81;
+         height: 3.2em; 
+         width: 30%;
+    }
+}

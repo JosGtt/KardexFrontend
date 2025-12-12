@@ -1,0 +1,200 @@
+#sectionUsuario{
+    width: 60%;
+    margin: 0 auto;
+    margin-bottom: 0.5em;
+    padding-top: 2em;
+    
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+    -moz-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+    -ms-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+    -o-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+    -webkit-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+    /*border: black 0.5px solid;*/
+}
+#sectionUsuario:hover {
+    box-shadow: 10px 20px 25px rgba(0, 0, 0, 0.5);
+    -moz-box-shadow: 10px 20px 25px rgba(0, 0, 0, 0.5);
+    -ms-box-shadow: 10px 20px 25px rgba(0, 0, 0, 0.5);
+    -o-box-shadow: 10px 20px 25px rgba(0, 0, 0, 0.5);
+    -webkit-box-shadow: 10px 20px 25px rgba(0, 0, 0, 0.5);
+}
+
+
+/* Anchura de filtros */
+#filterPaterno{
+    width: 13%;
+}
+#filterMaterno{
+    width: 13%;
+}
+#filterNombre{
+    width: 13%;
+}
+#filterCI{
+    width: 10%;
+}
+#filterFecha{
+    width: 13%;
+}
+#filterFechaFinal{
+    width: 13%;
+}
+#filterCAS{
+    width: 10%; 
+}
+#strclearDate {
+    width: 2%;
+    color: honeydew; 
+    background: seagreen; 
+    vertical-align: 5px;
+    height: 45px;
+}
+#filterEstado{
+    width: 10%;
+}
+#searchButton{
+    vertical-align: 6px; 
+    color: honeydew; 
+    background: #a13a44; 
+    height: 3.2em; 
+    width: 10%;
+}
+/* Fin Filtro de Anchura */
+
+
+#ciBuscar{
+    width: 45%;
+    display: inline-block;
+}
+#strTB,#strTA,#strTPN{
+    width: 33.3%;
+}
+#strLM,#strCNS{
+    width: 33.3%;
+} 
+
+#strFechaSipasse , #strSipasse, #strAnte, #strFechaAnte{
+    width: 25%;
+}
+#strFechaRejap, #strRejap, #strDeclaJurada, #strFechaDeclaracion{
+    width: 25%;
+}
+
+ #strAymara{
+    width: 33.3%;
+}
+#strFormIn, #strCI{
+    width: 33.3%
+}
+#strPaterno, #strMaterno, #strNombre{
+    width: 33.3%;
+}
+
+#strEXP{
+    width: 15%
+}
+#strArea, #strDetalles{
+    width: 100%;
+    display: inline-block;
+}
+#mat1{
+    width: 50%;
+}
+
+#strGestion, #strFojas{
+    width: 50%;
+    display: inline-block;
+}
+#strResponsable{
+    width: 100%;
+    display: inline-block;
+}
+
+#strFecha{
+    width: 30%;
+}
+#strCargo{
+    width: 40%;
+    vertical-align: -0.5px;
+}
+#strCAS{
+    width: 30%;
+}
+
+/*
+    CSS Para Estilo de boton Subida 
+*/
+
+.card-container .card:not(:last-child) {
+    /*  margin-right: 0; */
+    display: inline-block !important;
+    background: chartreuse ;
+   }
+ .card svg.material-icons path {
+     fill: #888;
+   }
+ .card {
+    width: 45%;
+     border-radius: 10px;
+    /* border: 1px solid #eee;
+     background-color: #fafafa;*/
+   /*  height: 30px;
+     width: 30px;*/
+     display: inline-block;
+     /* margin: 0 8px 16px; */
+     /* padding: 16px; */
+     
+    /* justify-content: center;
+     align-items: center;*/
+     transition: all 0.2s ease-in-out;
+     line-height: 24px;
+     vertical-align: middle;
+     
+     
+   }
+   .cardKardex {
+     border-radius: 4px;
+    /* border: 1px solid #eee;
+     background-color: #fafafa;*/
+     height: 30px;
+     width: 100px;
+     /* margin: 0 8px 16px; */
+     /* padding: 16px; */
+     /* display: flex;
+     flex-direction: row; */
+     /* justify-content: center; */
+    /*  align-items: center; */
+     transition: all 0.2s ease-in-out;
+     line-height: 24px;
+   }
+ 
+   .card-container .card:not(.highlight-card):hover {
+     transform: translateY(-3px);
+     display: inline-block;
+     box-shadow: 0 4px 17px rgba(0, 0, 0, 0.35);
+   }
+   .card-container .card:not(.highlight-card):hover .material-icons path {
+     fill: rgb(105, 103, 103);
+   }
+
+/* Extra large devices (large laptops and desktops, 1200px and up) */
+@media only screen and (max-width: 1200px), screen and (max-device-width: 1200px) {
+    
+}
+  /* Large devices (laptops/desktops, 992px and up) */
+@media only screen and (max-width: 992px), screen and (max-device-width: 992px) {
+    #sectionUsuario{
+        width: 60%;
+    }
+}
+ /* Medium devices (landscape tablets, 768px and up) */
+@media only screen and (max-width: 768px), screen and (max-device-width: 768px) {
+    #sectionUsuario{
+        width: 70%;
+    }
+}
+@media only screen and (max-width: 600px), screen and (max-device-width: 600px) {
+    #sectionUsuario{
+        width: 92%;
+    }
+}

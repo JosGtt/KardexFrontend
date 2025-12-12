@@ -1,0 +1,28 @@
+<mat-card id="sectionUsuario" @enterState>
+    <!--  Verde 218C81 Rojo BE1E2D    background: Verde #218C81;  Rojo #BE1E2D;  color="primary" -->
+<mat-toolbar  style="font-size: 1.2em; background: #bd424f; color: honeydew; height: 2em;" > Unidad Kardex </mat-toolbar>
+<fieldset style="border-radius: 15px;">
+    <form (ngSubmit)="crearUnidad()" [formGroup]='formUnidad'>    
+        <!-- background: #f5f5f5; -->
+        <section style="width: 100%; text-align: center;"> 
+            <mat-form-field id="strUnidad" appearance="fill">
+                <mat-label>Nombre de la unidad</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName='nombre'  [maxlength]="200" required/>
+                <mat-error *ngIf="formUnidad.get('nombre').invalid">{{getErrorMensaje('nombre')}}</mat-error>
+                <mat-hint align="end">{{formUnidad.value.nombre?.length || 0}}</mat-hint>
+            </mat-form-field>    
+        </section>
+                
+            <!--background: #218C81;  background: #bd424f-->
+        <section style="width: 100%; text-align: center;">
+            <div class="card-container">
+                <a class="card" target="_blank" rel="noopener">
+                    <button mat-raised-button type='submit'  style="background: #bd424f; width: 100%; color: honeydew;" >
+                    <mat-icon>create_new_folder</mat-icon>Crear Nueva Unidad
+                    </button>
+                </a>
+            </div>
+        </section>        
+    </form>   
+</fieldset>
+</mat-card>

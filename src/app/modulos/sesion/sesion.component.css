@@ -1,0 +1,114 @@
+#panelPrincipal {
+    width: 27%; 
+    margin: 0 auto; 
+    border: #a3a3a3a3 1px outset;
+    border-radius: 7px;
+    height: 100%;
+    margin-top: 1em !important;
+    /* margin-top: 2px !important; */
+  }
+  #panelPrincipal:hover {
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.8);
+    -moz-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.8);
+    -ms-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.8);
+    -o-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.8);
+    -webkit-box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.8);
+  }
+  #txtTitulo {
+    margin:0 auto; 
+    font-size: 16px;
+  }
+  #sectionImagen{
+    width: 100%; 
+    margin: auto;
+  }
+  .example-card{
+    margin: 0 auto;
+    width: 55%;
+    margin-top: 0.5em;
+    padding-right: 0.2em;
+  }
+  #tamImagenArchivo{
+      margin: 0 auto;
+  }
+  
+  /*prueba 
+  */
+
+  /* prueba */
+
+.card-container .card:not(:last-child) {
+    margin-right: 0;
+  }
+.card svg.material-icons path {
+    fill: #888;
+  }
+.card {
+    border-radius: 4px;
+   /* border: 1px solid #eee;
+    background-color: #fafafa;*/
+    height: 30em;
+    width: 50em;
+    /* margin: 0 8px 16px; */
+    /* padding: 16px; */
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease-in-out;
+    line-height: 24px;
+  }
+  .cardKardex {
+    border-radius: 4px;
+   /* border: 1px solid #eee;
+    background-color: #fafafa;*/
+    height: 30px;
+    width: 120px;
+    /* margin: 0 8px 16px; */
+    /* padding: 16px; */
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease-in-out;
+    line-height: 24px;
+  }
+
+  .card-container .card:not(.highlight-card):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 17px rgba(0, 0, 0, 0.35);
+  }
+  .card-container .card:not(.highlight-card):hover .material-icons path {
+    fill: rgb(105, 103, 103);
+  }
+  /* Fin Prueba*/
+  /* Extra large devices (large laptops and desktops, 1200px and up) */
+  @media only screen and (max-width: 1200px), screen and (max-device-width: 1200px) {
+    #panelPrincipal{
+      width: 30%; 
+    }
+    #txtTitulo {
+      margin:0 auto; 
+      font-size: 15px;
+    }
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (max-width: 992px), screen and (max-device-width: 992px) {
+    #panelPrincipal{
+      width: 50%; 
+    }
+  }
+  /* Medium devices (landscape tablets, 768px and up) */
+  @media only screen and (max-width: 768px), screen and (max-device-width: 768px) {
+    
+  }
+  @media only screen and (max-width: 600px), screen and (max-device-width: 600px) {
+    #panelPrincipal{
+      width: 95%; 
+      padding-top: 10px;
+    }
+    #txtTitulo {
+      text-align: center; 
+      font-size: 20px;
+    }
+  }

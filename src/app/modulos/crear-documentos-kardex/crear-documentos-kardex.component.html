@@ -1,0 +1,211 @@
+<mat-card id="sectionUsuario" @enterState>
+    <!--  Verde 218C81 Rojo BE1E2D    background: Verde #218C81;  Rojo #BE1E2D;  color="primary" -->
+    <mat-toolbar  style="font-size: 1.2em; background: #bd424f; color: honeydew; height: 2em;" > Datos Documentos Kardex </mat-toolbar>
+
+    <fieldset style="border-radius: 15px; margin-top: 1em;">
+        <section style="width: 100%;  display: inline-block !important;">
+            <section style="display: inline-block; width: 50%; text-align: right;"> 
+                <mat-form-field id="ciBuscar" appearance="fill">
+                    <mat-label>CI</mat-label>
+                    <input matInput type="text" autocomplete="off" [(ngModel)]='ngCarnet' (keydown.enter)="buscarCI()" (keypress)="validaSoloNumeros($event)" [maxlength]="50" required/>
+                    <!-- <mat-error *ngIf="formKardex.get('ci').invalid">{{getErrorMensaje('ci')}}</mat-error> 
+                    <mat-hint align="end">{{formKardex.value.ci?.length || 0}}</mat-hint> -->
+                </mat-form-field>
+            </section>
+
+            <section style="display: inline-block; width: 50%; vertical-align: 6px;">
+                <div class="card-container">
+                    <a class="card" target="_blank" rel="noopener"> <!-- #009624   #00bb2d -->
+                        <button mat-raised-button (click)="buscarCI()" style="background: #009624; color: honeydew; width: 100%;" >
+                        <mat-icon>create_new_folder</mat-icon>Buscar CI
+                        </button>
+                    </a>
+                </div>
+            </section>
+        </section>    
+
+        <section *ngIf="swCi" @enterState>
+            <mat-form-field id="strPaterno" appearance="fill">
+                <mat-label>Apellido paterno</mat-label>
+                <input matInput type="text" autocomplete="off" [(ngModel)]='ngPaterno' [maxlength]="50"/>
+            <!--  <mat-error *ngIf="formKardex.get('paterno').invalid">{{getErrorMensaje('paterno')}}</mat-error>
+                <mat-hint align="end">{{formKardex.value.paterno?.length || 0}}</mat-hint> -->
+            </mat-form-field>    
+
+            <mat-form-field id="strMaterno" appearance="fill">
+                <mat-label>Apellido Materno</mat-label>
+                <input matInput type="text" autocomplete="off" [(ngModel)]='ngMaterno' [maxlength]="50"/>
+                <!-- <mat-error *ngIf="formKardex.get('materno').invalid">{{getErrorMensaje('materno')}}</mat-error>
+                <mat-hint align="end">{{formKardex.value.materno?.length || 0}}</mat-hint> -->
+            </mat-form-field>    
+
+            <mat-form-field id="strNombre" appearance="fill">
+                <mat-label>Nombres</mat-label>
+                <input matInput type="text" autocomplete="off" [(ngModel)]='ngNombres' [maxlength]="50" required/>
+                <!-- <mat-error *ngIf="formKardex.get('nombres').invalid">{{getErrorMensaje('nombres')}}</mat-error>
+                <mat-hint align="end">{{formKardex.value.nombres?.length || 0}}</mat-hint>-->
+            </mat-form-field>
+        </section>
+    </fieldset>
+
+
+    <fieldset *ngIf="swCi" style="border-radius: 15px; margin-top: 1em;" @enterState> 
+        <form (ngSubmit)="anadirDocumentosKardex()" [formGroup]='formKardex'>    
+    
+            <mat-form-field id="strTB" appearance="fill">
+                <mat-label>Titulo Bachiller</mat-label>
+                <mat-select placeholder="Titulo Bachiller" formControlName='titulo_bachiller'>
+                    <mat-option>Titulo Bachiller</mat-option>
+                    <mat-option *ngFor="let row of arrTBachiller" [(value)]="row.tb">
+                        {{row.tb}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field id="strTA"  appearance="fill">
+                <mat-label>Titulo Academico</mat-label>
+                <mat-select placeholder="Titulo Academico" formControlName='titulo_academico'>
+                    <mat-option>Titulo Academico</mat-option>
+                    <mat-option *ngFor="let row of arrTAcademico" [(value)]="row.ta">
+                        {{row.ta}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field id="strTPN"  appearance="fill">
+                <mat-label>Titulo Provisión Nacional</mat-label>
+                <mat-select placeholder="Titulo Provisión Nacional" formControlName='titulo_provision_nacional'>
+                    <mat-option>Titulo Provisión Nacional</mat-option>
+                    <mat-option *ngFor="let row of arrTProvisionNacional" [(value)]="row.tpn">
+                        {{row.tpn}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field id="strLM" appearance="fill">
+                <mat-label>Libreta Militar</mat-label>
+                <mat-select placeholder="Libreta Militar" formControlName='libreta_militar'>
+                    <mat-option>Libreta Militar</mat-option>
+                    <mat-option *ngFor="let row of arrLibretaMilitar" [(value)]="row.lm">
+                        {{row.lm}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field id="strCNS"  appearance="fill">
+                <mat-label>CNS</mat-label>
+                <mat-select placeholder="CNS" formControlName='cns'>
+                    <mat-option>CNS</mat-option>
+                    <mat-option *ngFor="let row of arrCNS" [(value)]="row.cns">
+                        {{row.cns}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field id="strAymara"  appearance="fill">
+                <mat-label>Aymara</mat-label>
+                <mat-select placeholder="Aymara" formControlName='aymara'>
+                    <mat-option>Aymara</mat-option>
+                    <mat-option *ngFor="let row of arrAymara" [(value)]="row.aymara">
+                        {{row.aymara}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field id="strSipasse" appearance="fill">
+                <mat-label>Sipasse</mat-label>
+                <mat-select placeholder="Sipasse" formControlName='sipasse' (selectionChange)="evaluarFechaSipase()">
+                    <mat-option>Sipasse</mat-option>
+                    <mat-option *ngFor="let row of arrSipasse" [(value)]="row.sip">
+                        {{row.sip}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field id="strFechaSipasse" appearance="fill">
+                <mat-label>Fecha SIPASSE</mat-label>  <!--  (keyup)="pruebass(i)" formControlName= 'FechaIngreso' (dateChange)="calcularVacacionCorresponde()" -->
+                <input matInput [matDatepicker]="picker" formControlName='dateSipasse'  >
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field id="strAnte" appearance="fill">
+                <mat-label>Antecedentes</mat-label>
+                <mat-select placeholder="Antecedentes" formControlName='antecedentes' (selectionChange)="evaluarFechaAnte()">
+                    <mat-option>Antecedentes</mat-option>
+                    <mat-option *ngFor="let row of arrAntecedentes" [(value)]="row.ant">
+                        {{row.ant}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field id="strFechaAnte" appearance="fill">
+                <mat-label>Fecha Antecedentes</mat-label>  <!--  (keyup)="pruebass(i)" formControlName= 'FechaIngreso' (dateChange)="calcularVacacionCorresponde()" -->
+                <input matInput [matDatepicker]="picker2" formControlName= 'dateAntecedentes' >
+                <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+                <mat-datepicker #picker2></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field id="strRejap"  appearance="fill">
+                <mat-label>Rejap</mat-label>
+                <mat-select placeholder="Rejap" formControlName='rejap' (selectionChange)="evaluarFechaRejap()">
+                    <mat-option>Rejap</mat-option>
+                    <mat-option *ngFor="let row of arrRejap" [(value)]="row.rejap">
+                        {{row.rejap}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field id="strFechaRejap" appearance="fill">
+                <mat-label>Fecha REJAP</mat-label>  <!--  (keyup)="pruebass(i)" formControlName= 'FechaIngreso' (dateChange)="calcularVacacionCorresponde()" -->
+                <input matInput [matDatepicker]="picker3" formControlName= 'dateRejap' >
+                <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
+                <mat-datepicker #picker3></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field id="strDeclaJurada"  appearance="fill">
+                <mat-label>Declaracion Jurada</mat-label>
+                <mat-select placeholder="Declaracion Jurada" formControlName='declaracion_jurada' (selectionChange)="evaluarFechaDeclaracion()">
+                    <mat-option>Declaracion Jurada</mat-option>
+                    <mat-option *ngFor="let row of arrDeclaracionJurada" [(value)]="row.deju">
+                        {{row.deju}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field id="strFechaDeclaracion" appearance="fill">
+                <mat-label>Fecha Declaracion Jurada</mat-label>  <!--  (keyup)="pruebass(i)" formControlName= 'FechaIngreso' (dateChange)="calcularVacacionCorresponde()" -->
+                <input matInput [matDatepicker]="picker4" formControlName= 'dateDeclaracionJurada'>
+                <mat-datepicker-toggle matSuffix [for]="picker4"></mat-datepicker-toggle>
+                <mat-datepicker #picker4></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field id="strFormIn"  appearance="fill">
+                <mat-label>Formulario incompatibilidad</mat-label>
+                <mat-select placeholder="Formulario incompatibilidad" formControlName='formulario_incompatibilidad'>
+                    <mat-option>Formulario incompatibilidad</mat-option>
+                    <mat-option *ngFor="let row of arrFormularioIncompatibilidad" [(value)]="row.in">
+                        {{row.in}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+            
+            <mat-form-field id="strFecha" appearance="fill">
+                <mat-label>Fecha Vencimiento CI</mat-label>  <!--  (keyup)="pruebass(i)" formControlName= 'FechaIngreso' (dateChange)="calcularVacacionCorresponde()" -->
+                <input matInput [matDatepicker]="picker5" formControlName= 'ci_vigencia' >
+                <mat-datepicker-toggle matSuffix [for]="picker5"></mat-datepicker-toggle>
+                <mat-datepicker #picker5></mat-datepicker>
+            </mat-form-field>
+
+            <section style="width: 100%; text-align: center;">
+                <div class="card-container">
+                    <a class="card" target="_blank" rel="noopener">
+                        <button mat-raised-button type='submit'  style="background: #bd424f; width: 100%; color: honeydew;" >
+                        <mat-icon>create_new_folder</mat-icon>Crear Documentos
+                        </button>
+                    </a>
+                </div>
+            </section>        
+        </form>   
+    </fieldset>
+</mat-card>

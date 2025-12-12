@@ -1,0 +1,53 @@
+<!-- <h1 mat-dialog-title>Dialog with elements</h1> -->
+
+<section style='text-align: center;' *ngIf='loading'>
+    <mat-progress-bar mode="indeterminate" color='accent' style='margin-top: 0.6em;'></mat-progress-bar>
+    <span style='font-size: 0.7em;'>Espere un momento...</span>
+</section>
+
+<fieldset style="border-radius: 15px; margin-top: 1em;">
+    <form novalidate (ngSubmit)="grabar()" [formGroup]="formDatosKardex" mat-dialog-content class='siap-content siap-dialog'>
+    
+        <section mat-dialog-title class='siap-dialog-title'>
+            <button mat-icon-button type='button' [disabled]='loading' (click)='onCancelarClick(null)'><mat-icon>backspace</mat-icon></button>
+            <section>
+                <span style = "font-size: 0.7em;"> Seleccione una gestión </span>
+                <br>
+                <span style = "font-size: 0.7em;"> para sacar una vacación </span>
+            </section>
+        </section>
+
+        <section class='siap-dialog-content'>
+            <mat-form-field id="strGestion" appearance="fill">
+                <mat-label>Gestion</mat-label>
+                <mat-select placeholder="Estado" formControlName='gestion'>
+                    <mat-option>gestion</mat-option>
+                    <mat-option *ngFor="let row of this.data.arrGestion" [(value)]="row.gestion">
+                        {{row.gestion_com}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </section>
+
+        <section mat-dialog-title class='siap-dialog-title1'>
+            <section>
+                <button mat-icon-button [disabled]='loading' matTooltip='Escoger gestión' style="color: green;" color='primary' type= "submit">Escoger gestion<mat-icon>save</mat-icon></button>
+            </section>
+        </section>
+    </form>
+</fieldset>
+
+<!-- <button mat-button (click)="openDialog()">Launch dialog</button> -->
+ <!-- <mat-form-field id="filterEstado" appearance="fill">
+    <mat-label>Gestion</mat-label>
+    <mat-select placeholder="Estado">
+        <mat-option>EscogerGestion</mat-option>
+        <mat-option *ngFor="let row of data" [(value)]="row.id">
+            {{row.gestion}}                      
+        </mat-option>
+    </mat-select>
+    </mat-form-field> -->
+
+<!--<div mat-dialog-actions style="width: 100%; text-align: center;">
+  <button mat-button mat-dialog-close style="color: green;" (click)="onNoClick()">OK</button>
+</div>-->

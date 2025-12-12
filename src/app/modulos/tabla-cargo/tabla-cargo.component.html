@@ -1,0 +1,68 @@
+<section id ="sectionTabla">
+    <app-siap-notification></app-siap-notification>
+    <section *ngIf="swCargo">
+        <mat-progress-bar  mode="indeterminate"></mat-progress-bar>
+        <span style='font-size: 0.7em;'>Espere un momento...</span>
+    </section>
+    <br>
+    <section style="width: 100%; margin: 0 auto; background: #ececcd;">
+
+        <mat-form-field style="width: 70%;" appearance="fill" >
+            <mat-label>Unidad</mat-label> <!-- (selectionChange)="funcionCargo()" -->
+            <mat-select  placeholder="Unidad" [(ngModel)]='ngModelidUnidad' (openedChange)="myInput.focus()" > <!-- (keypress)="funcionCargo()"-->
+            <input style="height: 30px !important; padding: 10px !important;" #myInput matInput placeholder="Buscar" focused="'true'" type="text"  (keyup)="searchUnidad($event.target.value)" autocomplete="off" >
+            <mat-divider></mat-divider>
+            <mat-option >Ninguno</mat-option>
+            <mat-option *ngFor="let row of selectUnidad" [(value)]="row.id">
+                {{row.nombre}}
+            </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <button style="width: 30%;" mat-raised-button color="#218C81" (click)="Buscar()">
+            <mat-icon matTooltip="Buscar"> search</mat-icon> Buscar 
+        </button>
+    </section>
+    <mat-toolbar class='mat-elevation-z1' color="primary" style="width: 100%; background: #bd424f;">
+        <section style="width: 30%; text-align: left; color: honeydew;"> Lista de Cargos</section>
+        <section style="width: 69%; text-align: right; display: inline-block;"> 
+
+            <section id="contenedorBtnEditar">
+                <section class="card-container">
+                    <a class="card" target="_blank" rel="noopener">
+                        <button style="display: inline;"  mat-mini-fab color="green" matTooltip="Editar" matTooltipClass="example-tooltip-red" (click)="editar()"> 
+                            <mat-icon>edit</mat-icon>                    
+                        </button>
+                    </a>
+                </section>   
+            </section>
+
+            <section id="contenedorBtnEliminar">
+                <div class="card-container">
+                    <a class="card" target="_blank" rel="noopener">
+                        <button mat-mini-fab color="green" id="btnImprimi" matTooltip="Eliminar cargo" (click)="eliminar()"> 
+                            <mat-icon>delete</mat-icon>                    
+                        </button>
+                    </a>   
+                </div>   
+            </section>
+        </section>
+
+    </mat-toolbar>
+
+    
+    
+    <mat-card>
+        <section id='panelGrid'>
+            <app-grid-selection
+                [template]='dgTemplate'
+                [templateMobile]='dgTemplateMobile'
+                [model]='arrCargo'
+                [multiSelect]='false'
+               > 
+            </app-grid-selection>
+        </section>
+    </mat-card>
+
+   
+</section>

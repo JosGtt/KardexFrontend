@@ -1,0 +1,84 @@
+
+<section style='text-align: center;' *ngIf='loading'>
+    <mat-progress-bar mode="indeterminate" color='accent' style='margin-top: 0.6em;'></mat-progress-bar>
+    <span style='font-size: 0.7em;'>Espere un momento...</span>
+</section>
+
+<fieldset style="border-radius: 15px; margin-top: 1em;"> 
+    <form novalidate (ngSubmit)="grabar()" [formGroup]="formDatosVacacion" mat-dialog-content class='siap-content siap-dialog'>
+    
+        <section mat-dialog-title class='siap-dialog-title'>
+            <button mat-icon-button type='button' [disabled]='loading' (click)='onCancelarClick(null)'><mat-icon>backspace</mat-icon></button>
+            <section>
+                <span style = "font-size: 1.2em;"> A cuenta Vacación </span>
+            </section>
+        </section>
+
+        <section class='siap-dialog-content'>
+            <section>
+                <h3> Dias que le quedan de vacacion {{ngCorresponde}} en la gestion {{ this.formDatosVacacion.get("gestion").value }} </h3>
+            </section>
+        
+            <mat-form-field id="strFechaSolicitud" appearance="fill">
+                <mat-label>Fecha de Solicitud</mat-label>
+                <input matInput [matDatepicker]="picker1" formControlName= 'fecha_solicitud'>
+                <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                <mat-datepicker #picker1></mat-datepicker>
+            </mat-form-field>
+            
+            <mat-form-field id="strTotalDias" appearance="fill">
+                <mat-label>Total dias</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName='total_dias' [maxlength]="50" (keyup)="validarTotalDias()" required/>
+                <mat-error *ngIf="formDatosVacacion.get('total_dias').invalid">{{getErrorMensaje('total_dias')}}</mat-error>
+                <mat-hint align="end">{{formDatosVacacion.value.total_dias?.length || 0}}</mat-hint>
+            </mat-form-field>    
+
+            <!-- <mat-form-field id="strGestion" appearance="fill">
+                <mat-label>Gestion</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName='gestion' [maxlength]="50" required/>
+                <mat-error *ngIf="formDatosVacacion.get('gestion').invalid">{{getErrorMensaje('gestion')}}</mat-error>
+                <mat-hint align="end">{{formDatosVacacion.value.total_dias?.length || 0}}</mat-hint>
+            </mat-form-field>    -->
+
+            <mat-form-field id="strGestion" appearance="fill">
+            <mat-label>Gestion</mat-label>
+                <mat-select placeholder="Estado" formControlName='gestion' (selectionChange)="validarTotalDias()"> 
+                    <mat-option>gestion</mat-option>
+                    <mat-option *ngFor="let row of arrGestionesS" [(value)]="row.gestion">
+                        {{row.gestion}}                      
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+            
+            <mat-form-field id="strFechaDel" appearance="fill">
+                <mat-label>Fecha del </mat-label>
+                <input matInput [matDatepicker]="picker2" formControlName= 'fecha_del'>
+                <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+                <mat-datepicker #picker2></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field id="strFechaHasta" appearance="fill">
+                <mat-label>Fecha hasta</mat-label>
+                <input matInput [matDatepicker]="picker3" formControlName= 'fecha_hasta'>
+                <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
+                <mat-datepicker #picker3></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field id="strFechaIncorporacion" appearance="fill">
+                <mat-label>Fecha incorporacion</mat-label>
+                <input matInput [matDatepicker]="picker4" formControlName= 'fecha_incorporacion'>
+                <mat-datepicker-toggle matSuffix [for]="picker4"></mat-datepicker-toggle>
+                <mat-datepicker #picker4></mat-datepicker>
+            </mat-form-field>
+        </section>
+
+        <section mat-dialog-title class='siap-dialog-title1'>
+            <section>
+                <button mat-icon-button [disabled]='loading' matTooltip='Grabar' style="color: green;" color='primary' type= "submit">Grabar<mat-icon>save</mat-icon></button>
+            </section>
+        </section>
+        
+    </form>
+</fieldset>
+
+<!-- <button mat-button (click)="openDialog()">Launch dialog</button> -->
