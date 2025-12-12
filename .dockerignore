@@ -1,0 +1,7 @@
+.git
+node_modules
+dist
+npm-debug.log
+Dockerfile*
+**/.DS_Store
+e2e/
